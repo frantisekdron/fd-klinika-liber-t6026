@@ -59,6 +59,23 @@ section{padding:70px 0 10px}
 .verh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.verh h3{font-size:26px}
 .vtabs{display:flex;gap:8px;margin:16px 0 12px;flex-wrap:wrap}
 .cist{margin-top:22px;border-top:1px solid var(--ln);padding-top:18px}
+.rozh{background:#fff;border:2px solid var(--g);border-radius:18px;padding:22px 24px;margin:26px 0 6px}.rozh h2{margin:0 0 6px;font-size:28px}
+.q{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--ln)}.q:first-of-type{border-top:0}
+.qn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px}.q.ok .qn{background:var(--g)}.q.ok{opacity:.75}
+.qb b{color:var(--ink);font-size:16px}.qg{font-size:13px;color:var(--b);margin-left:6px}.qd{font-size:14px;margin-top:2px}
+.vote{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.vote b{font-size:14px;color:var(--ink);margin-right:4px}
+.vote button{border:2px solid var(--c,var(--g));background:#fff;color:var(--ink);border-radius:30px;padding:6px 16px;font-weight:600;font-size:14px;cursor:pointer}
+.vote button.on{background:var(--c,var(--g));color:#fff}.vote button.on:before{content:'✓ '}.vote .likes{font-size:13px;margin-left:6px}
+.vsub{font-size:14px;color:var(--tx)}.ver{margin-top:18px}.verh h3{font-size:22px}
+.vt2{display:flex;gap:10px;margin:12px 0}.vt2 .vtab{flex:1;max-width:260px}
+.vt2 .vtab img{aspect-ratio:16/7}.vt2 .vtab span{padding:7px 10px;font-size:14px}.vt2 .vtab span i{width:24px;height:24px;font-size:13px}
+.cmp{max-width:900px}.vpop{font-size:14px;margin-top:8px}
+.herofoto{margin-top:14px;cursor:zoom-in;background:#e9e3d6;border-radius:12px;overflow:hidden;text-align:center}.herofoto img{max-height:420px;max-width:100%;display:inline-block;vertical-align:top}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-top:16px;font-size:12.5px}.thumbs>span{align-self:center;color:var(--tx);margin-right:2px}
+.thumbs figure{margin:0;cursor:zoom-in}.thumbs img{height:84px;border-radius:6px;display:block}.thumbs figcaption{font-size:11.5px;color:var(--tx);margin-top:2px}
+details.kd{margin-top:14px}details.kd summary,details.old summary{cursor:pointer;font-weight:600;color:var(--ink);font-size:14px;padding:6px 0}
+details.kd .kom{margin-top:6px}details.old{margin-top:14px;border-top:1px solid var(--ln);padding-top:8px}
+@media(max-width:700px){.vt2{flex-direction:column}.vt2 .vtab{max-width:none}.thumbs img{height:64px}}
 .vhint{font-size:13.5px;color:var(--b);font-weight:600;margin:16px 0 0}
 .vtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .vtab{border:3px solid transparent;border-radius:14px;padding:0;text-align:left;color:var(--ink);font-size:14px;overflow:hidden;background:var(--c);transition:transform .15s;position:relative}
@@ -125,27 +142,22 @@ footer{padding:60px 0 50px;font-size:13px;color:var(--tx)}
 <div class="w">
 <div class="top"><img src="magda/fd-logo.png" alt="FrantišekDron"><div class="who" id="who"></div></div>
 <div class="hero"><h1>Terapeutická klinika Libeř</h1>
-<p>Fotky jsou nafocené. Teď potřebujeme od vás tři věci: vybrat fotky, které půjdou do vizualizací, potvrdit Magdin návrh a říct, kterým směrem má jít design. Ke každé fotce i pohledu můžete psát komentáře, my na ně odpovíme další verzí.</p>
-<div class="kroky">
-<div class="krok done"><i>Hotovo · 10. 12.</i><b>Focení a dron</b><span>89 upravených fotek současného stavu</span></div>
-<div class="krok hot"><i>Teď · na vás</i><b>Výběr fotek</b><span>Které záběry vizualizovat</span></div>
-<div class="krok hot"><i>Teď · na vás</i><b>Návrh a design</b><span>Magdin koncept a naše varianty</span></div>
-<div class="krok"><i>Potom · my</i><b>Vizualizace</b><span>Další verze podle vašich komentářů</span></div>
-</div></div>
+<p>Níž je všechno k prohlédnutí. Nahoře jsou otázky, na které od vás potřebujeme odpověď – stačí kliknout.</p>
+<div class="rozh" id="rozh"></div></div>
 
 <section id="s1"><div class="sh"><div><div class="n">1 · Fotky současného stavu</div><h2>Vyberte, co chcete vizualizovat</h2>
-<p>Klikněte na fotku pro zvětšení, kroužkem ✓ ji vyberete. Výběr i komentáře vidíme všichni. V objednávce jsou <b id="obj"></b>, <span id="cn"></span>.</p></div>
+<p>Kroužkem ✓ vyberte fotky k vizualizaci. V objednávce jsou <b id="obj"></b>, <span id="cn"></span>.</p></div>
 <div class="chips" id="chips"></div></div>
 <div class="stav" id="stav"></div>
-<div class="grid" id="grid"></div></section>
+<div class="grid" id="grid"></div><div style="text-align:center;margin-top:14px"><button class="chip" id="vic"></button></div></section>
 
 <section id="s2"><div class="sh"><div><div class="n">2 · Magdin návrh a naše vizualizace</div><h2>Pohled po pohledu</h2>
-<p>U každého pohledu je Magdina fotka z prohlídky, náš nafocený záběr ve stejném úhlu a její poznámka. Kde už je vizualizace, je to vidět na zeleném štítku. Komentujte, co upravit, a my přidáme další verzi.</p></div></div>
+<p>Magdina poznámka, naše fotky a vizualizace. Komentáře jsou pod každým pohledem.</p></div></div>
 <div class="koncept"><div><img src="magda/koncept.jpg" alt="Magdin barevný koncept" data-zoom="magda/koncept.jpg" style="cursor:zoom-in"></div>
 <div><div class="n" style="font:600 13px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--b)">Návrh Magdy Vidnerové</div>
 <h3 style="margin:6px 0 10px">Barevný koncept</h3>
 <p style="margin:0 0 10px">„Tmavě zelená a béžová a dřevo jako základ, jemné pastely v každé místnosti jako odlišení.“</p>
-<p style="margin:0;font-size:14px">Náš návrh: koncept držíme, jen ho posouváme do prémiovějších materiálů a nábytku (masivní dřevo, bouclé, len, mosaz), aby vizualizace nepůsobily katalogově. Zelená linka zůstává.</p>
+<p style="margin:0;font-size:14px">Koncept držíme, jen v prémiovějších materiálech. Zelená linka zůstává.</p>
 <div class="like" data-like="koncept"></div><div class="likes" data-likes="koncept"></div></div></div>
 <div id="pohledy"></div></section>
 
@@ -205,12 +217,12 @@ function wire(root){root.querySelectorAll('[data-send]').forEach(b=>b.onclick=()
  root.querySelectorAll('[data-re]').forEach(b=>b.onclick=()=>{const box=b.closest('.kom');box.dataset.r=b.dataset.re;const rp=box.querySelector('[data-rp]');rp.hidden=false;rp.textContent='Odpovídáte na komentář · ';const x=document.createElement('a');x.href='#';x.textContent='zrušit';x.onclick=e=>{e.preventDefault();delete box.dataset.r;rp.hidden=true};rp.appendChild(x);box.querySelector('[data-t]').focus()})}
 
 /* sekce 1 */
-let FIL='vse';const KAT={vse:'Vše',interier:'Interiér',exterier:'Exteriér',dron:'Dron',vybrane:'Vybrané'};
+let FIL='vse',VSE=false;const KAT={vse:'Vše',interier:'Interiér',exterier:'Exteriér',dron:'Dron',vybrane:'Vybrané'};
 $('#obj').textContent=D.objednano;$('#cn').textContent=D.cena_navic;
 function grid(){const m=sel(),my=mySel(),all={};Object.entries(m).forEach(([n,l])=>l.forEach(id=>(all[id]=all[id]||[]).push(n)));
  $('#chips').innerHTML=Object.entries(KAT).map(([k,v])=>`<button class="chip${FIL===k?' on':''}" data-k="${k}">${v}${k==='vybrane'?' ('+Object.keys(all).length+')':''}</button>`).join('');
  $$('#chips .chip').forEach(b=>b.onclick=()=>{FIL=b.dataset.k;grid()});
- const L=D.fotky.filter(f=>FIL==='vse'||(FIL==='vybrane'?all[f.id]:f.kat===FIL));
+ const L0=D.fotky.filter(f=>FIL==='vse'||(FIL==='vybrane'?all[f.id]:f.kat===FIL)),L=VSE||L0.length<=16?L0:L0.slice(0,16);$('#vic').hidden=L0.length<=16;$('#vic').textContent=VSE?'Zobrazit méně':'Zobrazit všech '+L0.length+' fotek';$('#vic').onclick=()=>{VSE=!VSE;grid()};
  $('#grid').innerHTML=L.map(f=>{const n=C.filter(c=>c.s==='f:'+f.id).length;return `<div class="ph${my.has(f.id)?' on':''}" data-id="${f.id}"><img src="foto/n/${f.id}.jpg" loading="lazy" alt=""><span class="no">${D.fotky.indexOf(f)+1}</span><button class="sel" data-sel="${f.id}">✓</button><div class="who2">${(all[f.id]||[]).map(n=>`<span title="${esc(n)}">${esc(ini(n))}</span>`).join('')}</div>${n?`<span class="cc">💬 ${n}</span>`:''}</div>`}).join('');
  $$('#grid .ph').forEach(p=>p.onclick=e=>{if(e.target.dataset.sel){e.stopPropagation();toggle(e.target.dataset.sel);return}openF(L.map(f=>f.id),p.dataset.id)});
  $('#stav').innerHTML=`<span class="big">${my.size}</span><span>vybráno vámi</span>`+Object.entries(m).filter(([n])=>n!==ME.n).map(([n,l])=>`<span>· <b>${esc(n)}</b>: ${l.length}</span>`).join('')+`<span style="margin-left:auto">Celkem různých fotek: <b>${Object.keys(all).length}</b></span>`}
@@ -233,39 +245,52 @@ function likeBox(id,labels){const m=likes(id),mine=m[ME.n];
  return {btn:labels.map(l=>`<button class="${mine===l?'on':''}" data-lk="${id}" data-val="${esc(l)}">${esc(l)}</button>`).join(''),
   txt:Object.entries(m).map(([n,v])=>`<b>${esc(n)}</b>: ${esc(v)}`).join(' · ')}}
 const VC={A:'#5F7F68',B:'#2C4A40',C:'#A0683F'};
-function verBlock(p,v,old){const k=VAR[p.id+v.v]||v.var[0].k,cur=v.var.find(x=>x.k===k),lb=likeBox(p.id+'-'+v.v,v.var.map(x=>'Varianta '+x.k));
- const btn=v.var.map(x=>{const m=likes(p.id+'-'+v.v)[ME.n]==='Varianta '+x.k;return `<button class="${m?'on':''}" style="--c:${VC[x.k]}" data-lk="${p.id}-${v.v}" data-val="Varianta ${x.k}">Vybírám ${x.k} · ${esc(x.nazev)}</button>`}).join('');
- const body=`<div class="verh"><h3>Náš návrh · ${esc(v.v)}</h3><span class="badge">${esc(v.datum)}</span></div>
-  <p style="margin:8px 0 0;max-width:820px">${esc(v.popis)}</p>
-  <div class="vhint">👇 Klikněte na variantu, zobrazí se velká s porovnáním „dnes / vizualizace“</div>
-  <div class="vtabs" style="margin-top:10px">${v.var.map(x=>`<button class="vtab${x.k===k?' on':''}" style="--c:${VC[x.k]}" data-vt="${p.id+v.v}" data-k="${x.k}"><img src="${x.src}" alt=""><span><i>${esc(x.k)}</i>${esc(x.nazev)}</span></button>`).join('')}</div>
-  <div class="cmp" style="margin-top:14px"><img src="${cur.src}" alt=""><img class="pred" src="${v.puvodni}" alt=""><div class="bar"></div><span class="lb l1">Dnes</span><span class="lb l2" style="background:${VC[k]}">Vizualizace ${esc(k)} · ${esc(cur.nazev)}</span><input type="range" min="0" max="100" value="50" aria-label="Porovnat"></div>
+function verBlock(p,v,old){const id=p.id+'-'+v.v,k=VAR[p.id+v.v]||v.var[0].k,cur=v.var.find(x=>x.k===k),m=likes(id);
+ const body=`<div class="verh"><h3>Návrh ${esc(v.v)}</h3><span class="vsub">${esc(v.popis)}</span></div>
+  <div class="vt2">${v.var.map(x=>`<button class="vtab${x.k===k?' on':''}" style="--c:${VC[x.k]}" data-vt="${p.id+v.v}" data-k="${x.k}"><img src="${x.src}" alt=""><span><i>${esc(x.k)}</i>${esc(x.nazev)}</span></button>`).join('')}</div>
+  <div class="cmp"><img src="${cur.src}" alt=""><img class="pred" src="${v.puvodni}" alt=""><div class="bar"></div><span class="lb l1">Dnes</span><span class="lb l2" style="background:${VC[k]}">${esc(k)} · ${esc(cur.nazev)}</span><input type="range" min="0" max="100" value="50" aria-label="Porovnat"></div>
   <div class="vpop">${esc(cur.popis)}</div>
-  <div class="vote"><h4>Váš výběr varianty (${esc(v.v)})</h4><div class="like">${btn}</div><div class="likes">${lb.txt||'Zatím nikdo nevybral.'}</div></div>`;
- return old?`<details class="old"><summary>Starší verze ${esc(v.v)} (${esc(v.datum)})</summary><div class="ver" style="border:0">${body}</div></details>`:`<div class="ver">${body}</div>`}
-function pohledy(){let h='',pat='';const num=id=>D.fotky.findIndex(f=>f.id===id)+1;
+  <div class="vote"><b>Vaše volba:</b>${v.var.map(x=>`<button class="${m[ME.n]==='Varianta '+x.k?'on':''}" style="--c:${VC[x.k]}" data-lk="${id}" data-val="Varianta ${x.k}">${x.k}</button>`).join('')}<span class="likes">${Object.entries(m).map(([n,t])=>`${esc(n)}: ${esc(t.replace('Varianta ',''))}`).join(' · ')}</span></div>`;
+ return old?`<details class="old"><summary>Starší ${esc(v.v)}</summary><div class="ver">${body}</div></details>`:`<div class="ver">${body}</div>`}
+function cistBlock(p){return `<div class="cmp"><img src="${p.cist.po}" alt=""><img class="pred" src="${p.cist.pred}" alt=""><div class="bar"></div><span class="lb l1">Před</span><span class="lb l2">Vyčištěno na web</span><input type="range" min="0" max="100" value="50" aria-label="Porovnat"></div>`}
+const num=id=>D.fotky.findIndex(f=>f.id===id)+1;
+function pohledy(){let h='',pat='';
  D.pohledy.forEach(p=>{if(p.patro!==pat){pat=p.patro;h+=`<div class="patro">${esc(pat)}</div>`}
-  const ma=p.verze.length,last=p.verze[p.verze.length-1];const a=ALT[p.id]||p.nase[0];
+  const ma=p.verze.length,last=p.verze[p.verze.length-1],nk=C.filter(c=>c.s==='v:'+p.id).length;
   h+=`<div class="card${ma?' ma':''}${p.hero?' herocard':''}" id="p${p.id}"><div class="ch"><span class="num">${esc(p.id)}</span><h3>${esc(p.nazev)}</h3>
-  ${ma?`<span class="badge v">Vizualizace ${esc(last.v)} · ${last.var.length} varianty</span>`:(p.hero?`<span class="badge" style="background:#f4e9df">Doporučujeme · čeká na schválení terasy a parkování</span>`:`<span class="badge">Vizualizace zatím ne</span>`)}
+  ${ma?`<span class="badge v">Vizualizace ${esc(last.v)}</span>`:p.hero?`<span class="badge" style="background:#f4e9df">Čeká na terasu a parkování</span>`:p.cist?`<span class="badge">Vyčištěná fotka</span>`:`<span class="badge">Zatím jen fotky</span>`}
   ${p.puvodne?`<span class="badge" title="Označení v Magdině e-mailu">u Magdy ${esc(p.puvodne)}</span>`:''}
   ${p.pozn?`<button class="pill${OPEN[p.id]?' open':''}" data-po="${p.id}">Magdina poznámka ${OPEN[p.id]?'▴':'▾'}</button>`:''}</div>
   ${p.pozn?`<div class="pozn${OPEN[p.id]?' open':''}"><small>Magda Vidnerová, 9. 12. 2026</small>„${esc(p.pozn)}“</div>`:''}
-  ${p.pozn_nase?`<div class="nase"><small>Poznámka FrantišekDron</small>${esc(p.pozn_nase)}</div>`:''}
-  <div class="dvoj">${p.hero?'':`<figure>${p.magda_foto?`<div class="fr" data-zoom="magda/${p.magda_foto}.jpg"><img src="magda/${p.magda_foto}.jpg" alt=""></div>`:`<div class="fr nema" style="cursor:default">Magda tento pohled nefotila</div>`}<figcaption>Magdina fotka z prohlídky</figcaption></figure>`}
-  <figure${p.hero?' style="grid-column:1/-1"':''}><div class="fr" data-zoom="foto/v/${a}.jpg"${p.hero?' style="height:620px"':''}><img src="foto/${p.hero?'v':'n'}/${a}.jpg" alt=""></div><figcaption>${p.hero?'Fotka č. '+num(a)+' · návrh hlavního záběru':'Náš záběr ve stejném úhlu · fotka č. '+num(a)}${p.nase.length>1?' · další úhly:':''}</figcaption>
-  ${p.nase.length>1?`<div class="alt">${p.nase.map(x=>`<img src="foto/n/${x}.jpg" data-alt="${p.id}" data-x="${x}" class="${x===a?'on':''}" title="fotka č. ${num(x)}">`).join('')}</div>`:''}</figure></div>
-  ${p.cist?`<div class="cist"><div class="verh"><h3>Fotka na web · před a po</h3><span class="badge">vyčištěno od věcí</span></div><p style="margin:8px 0 12px;max-width:820px">Fotku č. ${num(p.cist.foto)} jsme vyčistili od dočasných věcí, stavba zůstává beze změny. Takhle by šla na web jako současný stav. Posuňte jezdcem.</p>
-  <div class="cmp"><img src="${p.cist.po}" alt=""><img class="pred" src="${p.cist.pred}" alt=""><div class="bar"></div><span class="lb l1">Před</span><span class="lb l2">Po vyčištění</span><input type="range" min="0" max="100" value="50" aria-label="Porovnat"></div></div>`:''}
-  ${p.insp?`<div class="insp">Magdina inspirace: ${p.insp.map(i=>`<img src="magda/${i}.jpg" data-zoom="magda/${i}.jpg">`).join('')}</div>`:''}`;
-  if(ma){const vs=p.verze.slice().reverse();vs.forEach((v,vi)=>h+=verBlock(p,v,vi>0))}
+  ${p.pozn_nase?`<div class="nase">${esc(p.pozn_nase)}</div>`:''}`;
+  if(p.hero)h+=`<div class="herofoto" data-zoom="foto/v/${p.nase[0]}.jpg"><img src="foto/v/${p.nase[0]}.jpg" alt=""></div>`;
+  if(ma){h+=verBlock(p,last,0);p.verze.slice(0,-1).reverse().forEach(v=>h+=verBlock(p,v,1));if(p.cist)h+=`<details class="old"><summary>Vyčištěná fotka na web (před / po)</summary>${cistBlock(p)}</details>`}
+  else if(p.cist)h+=cistBlock(p);
+  const th=[];if(p.magda_foto)th.push([`magda/${p.magda_foto}.jpg`,'Magda']);
+  if(!p.hero)p.nase.forEach(x=>th.push([`foto/v/${x}.jpg`,'č. '+num(x),`foto/n/${x}.jpg`]));
+  (p.insp||[]).forEach(i=>th.push([`magda/${i}.jpg`,'inspirace']));
+  if(th.length)h+=`<div class="thumbs"><span>Podklady:</span>${th.map(t=>`<figure data-zoom="${t[0]}"><img src="${t[2]||t[0]}" alt=""><figcaption>${t[1]}</figcaption></figure>`).join('')}</div>`;
   const vers=ma?['k celému pohledu',...p.verze.slice().reverse().flatMap(v=>v.var.map(x=>v.v+' · '+x.k))]:null;
-  h+=`<div class="kom" data-kom="v:${p.id}" data-ver='${vers?JSON.stringify(vers).replace(/'/g,'&#39;'):''}'></div></div>`});
+  h+=`<details class="kd" data-kd="${p.id}"${OPENK[p.id]?' open':''}><summary>💬 Komentáře${nk?' ('+nk+')':''}</summary><div class="kom" data-kom="v:${p.id}" data-ver='${vers?JSON.stringify(vers).replace(/'/g,'&#39;'):''}'></div></details></div>`});
  $('#pohledy').innerHTML=h;
+ $$('[data-kd]').forEach(d=>d.ontoggle=()=>OPENK[d.dataset.kd]=d.open);
  $$('[data-po]').forEach(b=>b.onclick=()=>{OPEN[b.dataset.po]=!OPEN[b.dataset.po];pohledy();koms()});
  $$('[data-vt]').forEach(b=>b.onclick=()=>{VAR[b.dataset.vt]=b.dataset.k;pohledy();koms()});
- $$('[data-alt]').forEach(b=>b.onclick=()=>{ALT[b.dataset.alt]=b.dataset.x;pohledy();koms()});
  $$('.cmp input').forEach(r=>r.oninput=()=>{const c=r.closest('.cmp');c.querySelector('.pred').style.clipPath=`inset(0 ${100-r.value}% 0 0)`;c.querySelector('.bar').style.left=r.value+'%'})}
+const OPENK={};
+/* K rozhodnutí */
+const Q=[
+ {id:'8-v1',t:'Která terasa?',d:'Tři návrhy terasy. Podle ní doladíme terasu všude.',o:['Varianta A','Varianta B','Varianta C'],go:'p8'},
+ {id:'1-v2',t:'Která terapeutovna?',d:'Druhá verze terapeutovny v přízemí, varianty A, B, C.',o:['Varianta A','Varianta B','Varianta C'],go:'p1'},
+ {id:'obdobi',t:'Roční období na fotkách pro web?',d:'Fotky jsou z prosince (zataženo, holé stromy), vizualizace terasy jsou letní. Chcete i fotky pro web upravit do léta (zelená tráva, listí, modrá obloha), aby to k sobě sedělo?',o:['Ano, vše v létě','Jen vizualizace v létě','Nechat, jak je'],go:'p8'},
+ {id:'cist',t:'Vyčištěné fotky stačí takhle?',d:'U bodů 1–7 jsme z fotek odstranili dočasné věci (před / po v každém bodě).',o:['Ano, takhle na web','Chci upravit (napíšu do komentáře)'],go:'p2'},
+ {id:'koncept',t:'Magdin barevný koncept',d:'Tmavě zelená, béžová a dřevo, v prémiovějších materiálech.',o:['Koncept schvaluji','Chci upravit'],go:'s2'},
+ {id:null,t:'Které další místnosti vizualizovat?',d:'V objednávce jsou 3 interiéry + 1 exteriér. Vyberte fotky kroužkem ✓ v části 1.',go:'s1'},
+ {id:null,t:'Plánek parkování a plotu',d:'Od pana Pracha čekáme vyfocený plánek (7 parkovacích míst, plot, živý plot). Pak připravíme hlavní záběr z dronu (A).',go:'pA',ceka:1}];
+function rozh(){const my=mySel().size;
+ $('#rozh').innerHTML=`<h2>K rozhodnutí</h2>`+Q.map((q,i)=>{const m=q.id?likes(q.id):{},mine=m[ME.n],done=q.id?!!mine:(q.ceka?false:my>0);
+  return `<div class="q${done?' ok':''}"><span class="qn">${done?'✓':i+1}</span><div class="qb"><b>${esc(q.t)}</b> <a href="#${q.go}" class="qg">ukázat ↓</a><div class="qd">${esc(q.d)}</div>
+  ${q.id?`<div class="vote">${q.o.map(o=>`<button class="${mine===o?'on':''}" ${/Varianta/.test(o)?`style="--c:${VC[o.slice(-1)]}"`:''} data-lk="${q.id}" data-val="${esc(o)}">${esc(o)}</button>`).join('')}<span class="likes">${Object.entries(m).filter(([n])=>n!==ME.n).map(([n,t])=>`${esc(n)}: ${esc(t)}`).join(' · ')}</span></div>`:q.ceka?`<div class="qd" style="color:var(--b);font-weight:600">Čekáme od vás</div>`:`<div class="qd">Vybráno vámi: <b>${my}</b></div>`}</div></div>`}).join('')}
 function koms(){$$('[data-kom]').forEach(k=>{const keep=k.querySelector('[data-t]')?.value||'',r=k.dataset.r;let o={};
   if(k.dataset.ver)o.ver=JSON.parse(k.dataset.ver).map(v=>v);if(k.dataset.kom==='g')o.title='Poznámky k designu';
   k.innerHTML=kom(k.dataset.kom,o);k.classList.add('kom');const t=k.querySelector('[data-t]');if(t)t.value=keep;wire(k)});
@@ -273,7 +298,7 @@ function koms(){$$('[data-kom]').forEach(k=>{const keep=k.querySelector('[data-t
  $$('[data-lk]').forEach(b=>b.onclick=()=>send({s:'like:'+b.dataset.lk,t:b.dataset.val}));
  $$('[data-zoom]').forEach(z=>z.onclick=()=>openZ(z.dataset.zoom,''))}
 function render(){const typing=document.activeElement&&document.activeElement.matches('textarea');if(typing&&render.busy)return;
- grid();pohledy();koms();if(LB&&LB.foto)showLB()}
+ grid();rozh();pohledy();koms();if(LB&&LB.foto)showLB()}
 
 async function load(){
  try{(await (await fetch('comments.json',{cache:'no-store'})).json()).forEach(add)}catch(e){}
