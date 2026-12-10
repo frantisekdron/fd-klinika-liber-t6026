@@ -244,26 +244,30 @@ const OPEN={},VAR={},ALT={};
 function likeBox(id,labels){const m=likes(id),mine=m[ME.n];
  return {btn:labels.map(l=>`<button class="${mine===l?'on':''}" data-lk="${id}" data-val="${esc(l)}">${esc(l)}</button>`).join(''),
   txt:Object.entries(m).map(([n,v])=>`<b>${esc(n)}</b>: ${esc(v)}`).join(' · ')}}
-const VC={A:'#5F7F68',B:'#2C4A40',C:'#A0683F'};
+const VC={A:'#5F7F68',B:'#2C4A40',C:'#A0683F','1':'#2C4A40','2':'#5F7F68'};
 function verBlock(p,v,old){const id=p.id+'-'+v.v,k=VAR[p.id+v.v]||v.var[0].k,cur=v.var.find(x=>x.k===k),m=likes(id);
  const body=`<div class="verh"><h3>Návrh ${esc(v.v)}</h3><span class="vsub">${esc(v.popis)}</span></div>
   <div class="vt2">${v.var.map(x=>`<button class="vtab${x.k===k?' on':''}" style="--c:${VC[x.k]}" data-vt="${p.id+v.v}" data-k="${x.k}"><img src="${x.src}" alt=""><span><i>${esc(x.k)}</i>${esc(x.nazev)}</span></button>`).join('')}</div>
-  <div class="cmp"><img src="${cur.src}" alt=""><img class="pred" src="${v.puvodni}" alt=""><div class="bar"></div><span class="lb l1">Dnes</span><span class="lb l2" style="background:${VC[k]}">${esc(k)} · ${esc(cur.nazev)}</span><input type="range" min="0" max="100" value="50" aria-label="Porovnat"></div>
+  <div class="cmp"><img src="${cur.src}" alt=""><img class="pred" src="${cur.puvodni||v.puvodni}" alt=""><div class="bar"></div><span class="lb l1">Dnes</span><span class="lb l2" style="background:${VC[k]}">${v.pohledy?'Vizualizace – návrh':'Vizualizace '+esc(k)} · ${esc(cur.nazev)}</span><input type="range" min="0" max="100" value="50" aria-label="Porovnat"></div>
   <div class="vpop">${esc(cur.popis)}</div>
-  <div class="vote"><b>Vaše volba:</b>${v.var.map(x=>`<button class="${m[ME.n]==='Varianta '+x.k?'on':''}" style="--c:${VC[x.k]}" data-lk="${id}" data-val="Varianta ${x.k}">${x.k}</button>`).join('')}<span class="likes">${Object.entries(m).map(([n,t])=>`${esc(n)}: ${esc(t.replace('Varianta ',''))}`).join(' · ')}</span></div>`;
+  ${v.pohledy||v.var.length===1?schval(id):`<div class="vote"><b>Vaše volba:</b>${v.var.map(x=>`<button class="${m[ME.n]==='Varianta '+x.k?'on':''}" style="--c:${VC[x.k]}" data-lk="${id}" data-val="Varianta ${x.k}">${x.k}</button>`).join('')}<span class="likes">${Object.entries(m).map(([n,t])=>`${esc(n)}: ${esc(t.replace('Varianta ',''))}`).join(' · ')}</span></div>`}`;
  return old?`<details class="old"><summary>Starší ${esc(v.v)}</summary><div class="ver">${body}</div></details>`:`<div class="ver">${body}</div>`}
+function schval(id){const m=likes(id);return `<div class="vote"><b>Vaše volba:</b>${['Schvaluji','Chci upravit'].map(o=>`<button class="${m[ME.n]===o?'on':''}" data-lk="${id}" data-val="${o}">${o}</button>`).join('')}<span class="likes">${Object.entries(m).map(([n,t])=>`${esc(n)}: ${esc(t)}`).join(' · ')}</span></div>`}
+function zakBlock(p){const z=p.zakres;return `<div class="ver"><div class="verh"><h3>Zákres návrhu</h3><span class="vsub">Parkování, plot, zeleň a terasa v2 zakreslené do skutečné fotky (${esc(z.datum)}). Posuvníkem porovnáte s dneškem.</span></div>
+  <div class="cmp"><img src="${z.po}" alt=""><img class="pred" src="${z.pred}" alt=""><div class="bar"></div><span class="lb l1">Dnes</span><span class="lb l2">Vizualizace – návrh</span><input type="range" min="0" max="100" value="50" aria-label="Porovnat"></div>
+  ${schval('zak-'+p.id)}</div>`}
 function cistBlock(p){return `<div class="cmp"><img src="${p.cist.po}" alt=""><img class="pred" src="${p.cist.pred}" alt=""><div class="bar"></div><span class="lb l1">Před</span><span class="lb l2">Vyčištěno na web</span><input type="range" min="0" max="100" value="50" aria-label="Porovnat"></div>`}
 const num=id=>D.fotky.findIndex(f=>f.id===id)+1;
 function pohledy(){let h='',pat='';
  D.pohledy.forEach(p=>{if(p.patro!==pat){pat=p.patro;h+=`<div class="patro">${esc(pat)}</div>`}
   const ma=p.verze.length,last=p.verze[p.verze.length-1],nk=C.filter(c=>c.s==='v:'+p.id).length;
-  h+=`<div class="card${ma?' ma':''}${p.hero?' herocard':''}" id="p${p.id}"><div class="ch"><span class="num">${esc(p.id)}</span><h3>${esc(p.nazev)}</h3>
-  ${ma?`<span class="badge v">Vizualizace ${esc(last.v)}</span>`:p.hero?`<span class="badge" style="background:#f4e9df">Čeká na terasu a parkování</span>`:p.cist?`<span class="badge">Vyčištěná fotka</span>`:`<span class="badge">Zatím jen fotky</span>`}
+  h+=`<div class="card${ma||p.zakres?' ma':''}${p.hero?' herocard':''}" id="p${p.id}"><div class="ch"><span class="num">${esc(p.id)}</span><h3>${esc(p.nazev)}</h3>
+  ${ma?`<span class="badge v">Vizualizace ${esc(last.v)}</span>`:p.zakres?`<span class="badge v">Zákres návrhu</span>`:p.hero?`<span class="badge" style="background:#f4e9df">Čeká na terasu a parkování</span>`:p.cist?`<span class="badge">Vyčištěná fotka</span>`:`<span class="badge">Zatím jen fotky</span>`}
   ${p.puvodne?`<span class="badge" title="Označení v Magdině e-mailu">u Magdy ${esc(p.puvodne)}</span>`:''}
   ${p.pozn?`<button class="pill${OPEN[p.id]?' open':''}" data-po="${p.id}">Magdina poznámka ${OPEN[p.id]?'▴':'▾'}</button>`:''}</div>
   ${p.pozn?`<div class="pozn${OPEN[p.id]?' open':''}"><small>Magda Vidnerová, 9. 12. 2026</small>„${esc(p.pozn)}“</div>`:''}
   ${p.pozn_nase?`<div class="nase">${esc(p.pozn_nase)}</div>`:''}`;
-  if(p.hero)h+=`<div class="herofoto" data-zoom="foto/v/${p.nase[0]}.jpg"><img src="foto/v/${p.nase[0]}.jpg" alt=""></div>`;
+  if(p.zakres)h+=zakBlock(p);else if(p.hero)h+=`<div class="herofoto" data-zoom="foto/v/${p.nase[0]}.jpg"><img src="foto/v/${p.nase[0]}.jpg" alt=""></div>`;
   if(ma){h+=verBlock(p,last,0);p.verze.slice(0,-1).reverse().forEach(v=>h+=verBlock(p,v,1));if(p.cist)h+=`<details class="old"><summary>Vyčištěná fotka na web (před / po)</summary>${cistBlock(p)}</details>`}
   else if(p.cist)h+=cistBlock(p);
   const th=[];if(p.magda_foto)th.push([`magda/${p.magda_foto}.jpg`,'Magda']);
@@ -280,15 +284,18 @@ function pohledy(){let h='',pat='';
 const OPENK={};
 /* K rozhodnutí */
 const Q=[
- {id:'8-v1',t:'Která terasa?',d:'Tři návrhy terasy. Podle ní doladíme terasu všude.',o:['Varianta A','Varianta B','Varianta C'],go:'p8'},
- {id:'1-v2',t:'Která terapeutovna?',d:'Druhá verze terapeutovny v přízemí, varianty A, B, C.',o:['Varianta A','Varianta B','Varianta C'],go:'p1'},
- {id:'obdobi',t:'Roční období na fotkách pro web?',d:'Fotky jsou z prosince (zataženo, holé stromy), vizualizace terasy jsou letní. Chcete i fotky pro web upravit do léta (zelená tráva, listí, modrá obloha), aby to k sobě sedělo?',o:['Ano, vše v létě','Jen vizualizace v létě','Nechat, jak je'],go:'p8'},
- {id:'cist',t:'Vyčištěné fotky stačí takhle?',d:'U bodů 1–7 jsme z fotek odstranili dočasné věci (před / po v každém bodě).',o:['Ano, takhle na web','Chci upravit (napíšu do komentáře)'],go:'p2'},
- {id:'koncept',t:'Magdin barevný koncept',d:'Tmavě zelená, béžová a dřevo, v prémiovějších materiálech.',o:['Koncept schvaluji','Chci upravit'],go:'s2'},
- {id:null,t:'Které další místnosti vizualizovat?',d:'V objednávce jsou 3 interiéry + 1 exteriér. Vyberte fotky kroužkem ✓ v části 1.',go:'s1'},
- {id:null,t:'Plánek parkování a plotu',d:'Od pana Pracha čekáme vyfocený plánek (7 parkovacích míst, plot, živý plot). Pak připravíme hlavní záběr z dronu (A).',go:'pA',ceka:1}];
+ {id:'zak-A',t:'Hlavní záběr a zákres pozemku',d:'Parkování, plot, zeleň a terasa v2 zakreslené do záběru z dronu. Stejný návrh je i v pohledech C a D.',o:['Schvaluji','Chci upravit'],go:'pA'},
+ {id:'8-v2',t:'Terasa v2',d:'Z varianty C a s víc zelení: lavice s polštáři, 3 bistro stolky, strom v květináči, levandule, trávy, hortenzie.',o:['Schvaluji','Chci upravit'],go:'p8'},
+ {id:'1-v3',t:'Terapeutovna v3',d:'Z varianty B: světla zapuštěná do stropu, dřevěný obklad až k oknu.',o:['Schvaluji','Chci upravit'],go:'p1'},
+ {id:'2-v1',t:'Recepce',d:'Pult pod schodištěm, průchody vyplněné knihovnou. Dva pohledy.',o:['Schvaluji','Chci upravit'],go:'p2'},
+ {id:'7-v1',t:'Hlavní prostor',d:'Společná místnost: lavice pod oknem, kulatý stůl, bez radiátoru.',o:['Schvaluji','Chci upravit'],go:'p7'},
+ {id:'4-v1',t:'Herna a čekárna v podkroví',d:'Vpředu čekárna, vzadu herní zóna, podlaha laminát. Dva pohledy.',o:['Schvaluji','Chci upravit'],go:'p4'},
+ {id:'cist2',t:'Vyčištěné fotky po vašich připomínkách',d:'U bodů 3, 4, 5 a 7 jsme zapracovali vaše připomínky (před / po v každém bodě). Bod 2 (recepce) ještě dolaďujeme.',o:['Ano, takhle na web','Chci upravit (napíšu do komentáře)'],go:'p3'}];
+/* otázka jen k tomu, co na stránce opravdu je (zákres, verze pohledu) */
+function qOk(q){if(!q.id)return true;let m=q.id.match(/^zak-(\w+)$/);if(m){const p=D.pohledy.find(x=>x.id===m[1]);return !!(p&&p.zakres)}
+ m=q.id.match(/^(\w+)-(v\d+)$/);if(m){const p=D.pohledy.find(x=>x.id===m[1]);return !!(p&&p.verze.some(v=>v.v===m[2]))}return true}
 function rozh(){const my=mySel().size;
- $('#rozh').innerHTML=`<h2>K rozhodnutí</h2>`+Q.map((q,i)=>{const m=q.id?likes(q.id):{},mine=m[ME.n],done=q.id?!!mine:(q.ceka?false:my>0);
+ $('#rozh').innerHTML=`<h2>K rozhodnutí</h2>`+Q.filter(qOk).map((q,i)=>{const m=q.id?likes(q.id):{},mine=m[ME.n],done=q.id?!!mine:(q.ceka?false:my>0);
   return `<div class="q${done?' ok':''}"><span class="qn">${done?'✓':i+1}</span><div class="qb"><b>${esc(q.t)}</b> <a href="#${q.go}" class="qg">ukázat ↓</a><div class="qd">${esc(q.d)}</div>
   ${q.id?`<div class="vote">${q.o.map(o=>`<button class="${mine===o?'on':''}" ${/Varianta/.test(o)?`style="--c:${VC[o.slice(-1)]}"`:''} data-lk="${q.id}" data-val="${esc(o)}">${esc(o)}</button>`).join('')}<span class="likes">${Object.entries(m).filter(([n])=>n!==ME.n).map(([n,t])=>`${esc(n)}: ${esc(t)}`).join(' · ')}</span></div>`:q.ceka?`<div class="qd" style="color:var(--b);font-weight:600">Čekáme od vás</div>`:`<div class="qd">Vybráno vámi: <b>${my}</b></div>`}</div></div>`}).join('')}
 function koms(){$$('[data-kom]').forEach(k=>{const keep=k.querySelector('[data-t]')?.value||'',r=k.dataset.r;let o={};
