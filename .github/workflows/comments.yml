@@ -1,0 +1,37 @@
+name: Save comments
+# Page comments arrive in an ntfy channel that keeps them only 12 h.
+# Every 15 min this copies new ones into comments.json, so they stay on the page for good.
+on:
+  schedule:
+    - cron: '4,19,34,49 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: save-comments
+  cancel-in-progress: false
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Merge, commit and push new comments
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name frantisekdron
+          git config user.email 252506539+frantisekdron@users.noreply.github.com
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 sync_comments.py
+            git diff --quiet -- comments.json && exit 0
+            git commit -q -m "Comments (auto)" -- comments.json
+            if git push -q origin HEAD:main; then
+              gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
+              exit 0
+            fi
+            sleep 7
+          done
+          exit 1
