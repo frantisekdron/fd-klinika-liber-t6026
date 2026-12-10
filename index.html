@@ -58,6 +58,7 @@ section{padding:70px 0 10px}
 .ver{margin-top:24px;border-top:1px solid var(--ln);padding-top:22px}
 .verh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.verh h3{font-size:26px}
 .vtabs{display:flex;gap:8px;margin:16px 0 12px;flex-wrap:wrap}
+.cist{margin-top:22px;border-top:1px solid var(--ln);padding-top:18px}
 .vhint{font-size:13.5px;color:var(--b);font-weight:600;margin:16px 0 0}
 .vtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .vtab{border:3px solid transparent;border-radius:14px;padding:0;text-align:left;color:var(--ink);font-size:14px;overflow:hidden;background:var(--c);transition:transform .15s;position:relative}
@@ -254,6 +255,8 @@ function pohledy(){let h='',pat='';const num=id=>D.fotky.findIndex(f=>f.id===id)
   <div class="dvoj">${p.hero?'':`<figure>${p.magda_foto?`<div class="fr" data-zoom="magda/${p.magda_foto}.jpg"><img src="magda/${p.magda_foto}.jpg" alt=""></div>`:`<div class="fr nema" style="cursor:default">Magda tento pohled nefotila</div>`}<figcaption>Magdina fotka z prohlídky</figcaption></figure>`}
   <figure${p.hero?' style="grid-column:1/-1"':''}><div class="fr" data-zoom="foto/v/${a}.jpg"${p.hero?' style="height:620px"':''}><img src="foto/${p.hero?'v':'n'}/${a}.jpg" alt=""></div><figcaption>${p.hero?'Fotka č. '+num(a)+' · návrh hlavního záběru':'Náš záběr ve stejném úhlu · fotka č. '+num(a)}${p.nase.length>1?' · další úhly:':''}</figcaption>
   ${p.nase.length>1?`<div class="alt">${p.nase.map(x=>`<img src="foto/n/${x}.jpg" data-alt="${p.id}" data-x="${x}" class="${x===a?'on':''}" title="fotka č. ${num(x)}">`).join('')}</div>`:''}</figure></div>
+  ${p.cist?`<div class="cist"><div class="verh"><h3>Fotka na web · před a po</h3><span class="badge">vyčištěno od věcí</span></div><p style="margin:8px 0 12px;max-width:820px">Fotku č. ${num(p.cist.foto)} jsme vyčistili od dočasných věcí, stavba zůstává beze změny. Takhle by šla na web jako současný stav. Posuňte jezdcem.</p>
+  <div class="cmp"><img src="${p.cist.po}" alt=""><img class="pred" src="${p.cist.pred}" alt=""><div class="bar"></div><span class="lb l1">Před</span><span class="lb l2">Po vyčištění</span><input type="range" min="0" max="100" value="50" aria-label="Porovnat"></div></div>`:''}
   ${p.insp?`<div class="insp">Magdina inspirace: ${p.insp.map(i=>`<img src="magda/${i}.jpg" data-zoom="magda/${i}.jpg">`).join('')}</div>`:''}`;
   if(ma){const vs=p.verze.slice().reverse();vs.forEach((v,vi)=>h+=verBlock(p,v,vi>0))}
   const vers=ma?['k celému pohledu',...p.verze.slice().reverse().flatMap(v=>v.var.map(x=>v.v+' · '+x.k))]:null;
