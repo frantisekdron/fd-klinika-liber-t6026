@@ -269,8 +269,20 @@ function zakBlock(p){const z=p.zakres;return `<div class="ver"><div class="verh"
   ${schval('zak-'+p.id)}</div>`}
 function cistBlock(p){return `<div class="cmp"><img src="${p.cist.po}" alt=""><img class="pred" src="${p.cist.pred}" alt=""><div class="bar"></div><span class="lb l1">Před</span><span class="lb l2">Vyčištěno na web</span><input type="range" min="0" max="100" value="50" aria-label="Porovnat"></div>`}
 const num=id=>D.fotky.findIndex(f=>f.id===id)+1;
-function pohledy(){let h='',pat='';
- D.pohledy.forEach(p=>{if(p.patro!==pat){pat=p.patro;h+=`<div class="patro">${esc(pat)}</div>`}
+/* pořadí (Franta 12. 12.): vyčištěné fotky místností → vizualizace interiér → vizualizace exteriér */
+const EXT=['A','C','D','8','B'],isExt=p=>EXT.includes(p.id),maViz=p=>p.verze.length>0||!!p.zakres;
+function cistCard(p){return `<div class="card" id="c${p.id}"><div class="ch"><span class="num">${esc(p.id)}</span><h3>${esc(p.nazev)}</h3><span class="badge">Vyčištěná fotka</span><a href="#p${p.id}" class="qg">vizualizace a komentáře ↓</a></div>${cistBlock(p)}</div>`}
+function pohledy(){let h='';
+ const sk=(t,arr)=>{if(!arr.length)return;h+=`<div class="patro">${t}</div>`;arr.forEach(p=>h+=typeof p==='string'?p:karta(p))};
+ sk('Vyčištěné fotky místností',D.pohledy.filter(p=>p.cist).map(p=>maViz(p)?cistCard(p):p));
+ sk('Vizualizace – interiér',D.pohledy.filter(p=>!isExt(p)&&!(p.cist&&!maViz(p))));
+ sk('Vizualizace – exteriér',EXT.map(i=>D.pohledy.find(p=>p.id===i)).filter(Boolean));
+ $('#pohledy').innerHTML=h;
+ $$('[data-kd]').forEach(d=>d.ontoggle=()=>OPENK[d.dataset.kd]=d.open);
+ $$('[data-po]').forEach(b=>b.onclick=()=>{OPEN[b.dataset.po]=!OPEN[b.dataset.po];pohledy();koms()});
+ $$('[data-vt]').forEach(b=>b.onclick=()=>{VAR[b.dataset.vt]=b.dataset.k;pohledy();koms()});
+ $$('.cmp input').forEach(r=>r.oninput=()=>{const c=r.closest('.cmp');c.querySelector('.pred').style.clipPath=`inset(0 ${100-r.value}% 0 0)`;c.querySelector('.bar').style.left=r.value+'%'})}
+function karta(p){let h='';
   const ma=p.verze.length,last=p.verze[p.verze.length-1],nk=C.filter(c=>c.s==='v:'+p.id).length;
   h+=`<div class="card${ma||p.zakres?' ma':''}${p.hero?' herocard':''}" id="p${p.id}"><div class="ch"><span class="num">${esc(p.id)}</span><h3>${esc(p.nazev)}</h3>
   ${ma?`<span class="badge v">Vizualizace ${esc(last.v)}</span>`:p.zakres?`<span class="badge v">Zákres návrhu</span>`:p.hero?`<span class="badge" style="background:#f4e9df">Čeká na terasu a parkování</span>`:p.cist?`<span class="badge">Vyčištěná fotka</span>`:`<span class="badge">Zatím jen fotky</span>`}
@@ -280,19 +292,15 @@ function pohledy(){let h='',pat='';
   ${p.pozn_nase?`<div class="nase">${esc(p.pozn_nase)}</div>`:''}
   ${p.pozor?`<div class="pozor"><b>⚠ Pozor</b>${esc(p.pozor)}</div>`:''}`;
   if(p.zakres&&!ma)h+=zakBlock(p);else if(p.hero&&!p.zakres)h+=`<div class="herofoto" data-zoom="foto/v/${p.nase[0]}.jpg"><img src="foto/v/${p.nase[0]}.jpg" alt=""></div>`;
-  if(ma){h+=verBlock(p,last,0);p.verze.slice(0,-1).reverse().forEach(v=>h+=verBlock(p,v,1));if(p.zakres)h+=`<details class="old"><summary>Starší v1</summary>${zakBlock(p)}</details>`;if(p.cist)h+=`<details class="old"><summary>Vyčištěná fotka na web (před / po)</summary>${cistBlock(p)}</details>`}
+  if(ma){h+=verBlock(p,last,0);p.verze.slice(0,-1).reverse().forEach(v=>h+=verBlock(p,v,1));if(p.zakres)h+=`<details class="old"><summary>Starší v1</summary>${zakBlock(p)}</details>`}
   else if(p.cist)h+=cistBlock(p);
   const th=[];if(p.magda_foto)th.push([`magda/${p.magda_foto}.jpg`,'Magda']);
   if(!p.hero)p.nase.forEach(x=>th.push([`foto/v/${x}.jpg`,'č. '+num(x),`foto/n/${x}.jpg`]));
   (p.insp||[]).forEach(i=>th.push([`magda/${i}.jpg`,'inspirace']));
   if(th.length)h+=`<div class="thumbs"><span>Podklady:</span>${th.map(t=>`<figure data-zoom="${t[0]}"><img src="${t[2]||t[0]}" alt=""><figcaption>${t[1]}</figcaption></figure>`).join('')}</div>`;
   const vers=ma?['k celému pohledu',...p.verze.slice().reverse().flatMap(v=>v.var.map(x=>v.v+' · '+x.k))]:null;
-  h+=`<details class="kd" data-kd="${p.id}"${OPENK[p.id]?' open':''}><summary>💬 Komentáře${nk?' ('+nk+')':''}</summary><div class="kom" data-kom="v:${p.id}" data-ver='${vers?JSON.stringify(vers).replace(/'/g,'&#39;'):''}'></div></details></div>`});
- $('#pohledy').innerHTML=h;
- $$('[data-kd]').forEach(d=>d.ontoggle=()=>OPENK[d.dataset.kd]=d.open);
- $$('[data-po]').forEach(b=>b.onclick=()=>{OPEN[b.dataset.po]=!OPEN[b.dataset.po];pohledy();koms()});
- $$('[data-vt]').forEach(b=>b.onclick=()=>{VAR[b.dataset.vt]=b.dataset.k;pohledy();koms()});
- $$('.cmp input').forEach(r=>r.oninput=()=>{const c=r.closest('.cmp');c.querySelector('.pred').style.clipPath=`inset(0 ${100-r.value}% 0 0)`;c.querySelector('.bar').style.left=r.value+'%'})}
+  h+=`<details class="kd" data-kd="${p.id}"${OPENK[p.id]?' open':''}><summary>💬 Komentáře${nk?' ('+nk+')':''}</summary><div class="kom" data-kom="v:${p.id}" data-ver='${vers?JSON.stringify(vers).replace(/'/g,'&#39;'):''}'></div></details></div>`;
+ return h}
 const OPENK={};
 /* K rozhodnutí */
 const Q=[
