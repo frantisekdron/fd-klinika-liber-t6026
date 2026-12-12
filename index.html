@@ -104,6 +104,18 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:860px){.dialog-body{grid-template-columns:1fr;padding:12px;gap:12px}.dialog-body img{position:static;max-height:34dvh;object-fit:contain}.dialog-head{padding:10px 12px}.dialog-head h2{font-size:21px}}
 @media(max-width:600px){.w{padding:0 14px}.card{padding:14px}.kom{padding:14px}.f{flex-direction:column;align-items:end}.f button{width:100%}.pol .h h3{line-height:1.1}.pol .h button{white-space:nowrap}.ug .talk{gap:4px;padding:7px 8px;font-size:12px}.lbx .talk{font-size:13px;padding:9px 10px}.top{flex-wrap:wrap}.who{font-size:13px}.c.r{margin-left:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero .dlr{gap:12px 20px}
+.textlink{font-weight:600;color:var(--g);text-underline-offset:3px}
+.park .textlink{display:inline-block;margin-top:8px}
+.pol{min-width:0}
+.cmp.full :is(.pred,.bar,.l1,input){display:none}
+.cmp:focus-within{outline:2px solid var(--b);outline-offset:3px}
+.modes{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px}
+.modes button{font-size:13px;border:1px solid var(--ln);border-radius:24px;padding:6px 12px;background:white;color:var(--g)}
+.modes button[aria-pressed=true]{color:white;background:var(--g);border-color:var(--g)}
+.modes button:hover{border-color:var(--g)}
+.zmena{font-size:14px;max-width:84ch;line-height:1.55;margin:10px 0 0}
+@media(max-width:600px){.hero .dlb{padding:10px 15px;font-size:14px}.modes{gap:4px}.modes button{padding:6px 8px;font-size:12px}.cmp .lb{font-size:10px;padding:3px 6px}.cmp .l1{left:5px}.cmp .l2{right:5px}}
 </style></head><body>
 <div class="login" id="login"><div class="box">
 <img src="magda/fd-logo.png" alt="FrantišekDron"><h2>Terapeutická klinika Libeř</h2>
@@ -116,17 +128,18 @@ body:has(dialog[open]){overflow:hidden}
 <div class="w">
 <div class="top"><img src="magda/fd-logo.png" alt="FrantišekDron"><div class="who" id="who"></div></div>
 <div class="hero"><h1>Terapeutická klinika Libeř</h1>
-<p>Finální vizualizace. Nahoře je návrh parkování, který ještě potřebujeme s vámi dořešit. U každé vizualizace posuvníkem porovnáte současný stav a návrh.</p>
+<p>Zapracovali jsme vaše připomínky k exteriéru, parkování a místnosti pro skupinovou terapii. U pěti upravených pohledů můžete finální návrh porovnat s předchozí verzí i s původní fotografií.</p>
+<div class="dlr"><a class="dlb" href="viz/final1212/Liber-final.zip" download>Stáhnout 9 vizualizací a plánek (ZIP)</a><a class="textlink" href="viz/final1212/pred-a-po.pdf" target="_blank" rel="noopener">Před a po s komentářem (PDF)</a></div>
 <nav class="obsah"><a class="cta" href="#komentare-exterier"><svg class="bubble" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2Z"/><path d="M8 9h8m-8 4h5"/></svg>Komentovat exteriér</a><a href="#s1">1 Parkování</a><a href="#s2">2 Exteriér</a><a href="#s3">3 Interiér</a><a href="#s4">4 Vyčištěné fotky</a><a href="#s5">5 Upravené fotky exteriéru</a><a href="#s6">6 Fotky bez úprav</a><a href="#s7">Přehled komentářů</a></nav></div>
 
-<section id="s1"><div class="sh"><div class="n">1 · K dořešení</div><h2>Parkování a chodníky</h2></div>
-<div class="card park"><img id="parkimg" width="2560" height="1200" style="height:auto" alt="Návrh parkování shora"><div class="txt" id="parktxt"></div>
-<div class="kom" id="komentare-parkovani" data-kom="park" data-title="Vaše odpovědi k parkování"></div></div></section>
+<section id="s1"><div class="sh"><div class="n">1 · Aktualizovaný návrh</div><h2>Parkování a chodníky</h2></div>
+<div class="card park"><img id="parkimg" width="1500" height="1050" style="height:auto" alt="Návrh parkování shora"><div class="txt" id="parktxt"></div><a class="textlink" href="viz/final1212/parkovani.pdf" target="_blank" rel="noopener">Otevřít plánek v PDF</a>
+<div class="kom" id="komentare-parkovani" data-kom="park" data-title="Komentáře k parkování"></div></div></section>
 
 <section id="s2"><div class="sh"><div class="n">2 · Vizualizace</div><h2>Exteriér</h2></div>
 <div class="card kom" id="komentare-exterier" data-kom="ext" data-title="Připomínky k exteriéru" style="background:white">
 <h4>Připomínky k exteriéru</h4>
-<p class="hint">Sem napište, co změnit třeba na plotu nebo osvětlení. Ke konkrétnímu pohledu můžete napsat komentář přímo pod fotkou.</p>
+<p class="hint">Připomínky ke konkrétnímu pohledu najdete u dané fotky.</p>
 </div>
 <div class="dvoj" id="ext"></div></section>
 <section id="s3"><div class="sh"><div class="n">3 · Vizualizace</div><h2>Interiér</h2></div><div class="dvoj" id="int"></div></section>
@@ -145,7 +158,7 @@ body:has(dialog[open]){overflow:hidden}
 <div id="threads"></div>
 <div class="card"><div class="kom" style="margin:0;background:none;padding:0" data-kom="fin" data-title="Obecné připomínky"></div></div></section>
 
-<footer>FrantišekDron · Jan Goldšmíd · +420 723 707 958 · Obrázky označené „Vizualizace – návrh“ jsou návrhy vytvořené s pomocí AI, ne současný stav. Nákres parkování: hranice dle katastru, orientační · ortofoto © ČÚZK.</footer>
+<footer>FrantišekDron · Jan Goldšmíd · +420 723 707 958 · Obrázky označené „Vizualizace – návrh“ jsou návrhy vytvořené s pomocí AI, ne současný stav. Plánek parkování je orientační.</footer>
 </div>
 
 <div class="lbx" id="lbx"><button class="talk" id="light-talk" aria-haspopup="dialog">Komentovat</button><button class="x" id="lx">✕ Zavřít</button><button class="nav pv" id="lp">‹</button><img id="li" alt=""><button class="nav nx" id="ln">›</button><div class="t" id="lt"></div></div>
@@ -154,7 +167,7 @@ body:has(dialog[open]){overflow:hidden}
  <div class="dialog-head"><h2 id="discussion-title"></h2><button id="discussion-close" autofocus>✕ Zavřít</button></div>
  <div class="dialog-body"><img id="discussion-photo" alt=""><div id="discussion-form"></div></div>
 </dialog>
-<script src="data.js"></script>
+<script src="data.js?v=final1212"></script>
 <script>
 (function(){
 const D=window.D,T=D.topic,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -191,8 +204,14 @@ $('#lbx').onclick=e=>{if(e.target.id==='lbx')$('#lx').click()};
 document.addEventListener('keydown',e=>{if(!LB||dialog.open)return;if(e.key==='Escape')$('#lx').click();if(e.key==='ArrowLeft')$('#lp').click();if(e.key==='ArrowRight')$('#ln').click()});
 
 /* posuvník: vizualizace vpravo, originál vlevo */
-function pol(x,l1,l2,list,i){return `<div class="pol${x.siroky?' siroky':''}"><div class="h"><h3>${esc(x.nazev)}</h3><button data-lb="${list}" data-i="${i}">⤢ zvětšit</button></div>
- <div class="cmp"><img src="${x.src}" alt="${esc(x.nazev)}" loading="lazy"><img class="pred" src="${x.pred}" alt="" loading="lazy"><div class="bar"></div><span class="lb l1">${l1}</span><span class="lb l2">${l2}</span><input type="range" min="0" max="100" value="50" aria-label="Porovnat se současným stavem"></div>${talk(LISTY[list][i][2])}</div>`}
+function pol(x,l1,l2,list,i){
+ const modes=x.drive?`<div class="modes" role="group" aria-label="Porovnání pohledu – ${esc(x.nazev)}">
+  <button type="button" aria-pressed="true" data-mode="final">Finále</button>
+  <button type="button" aria-pressed="false" data-mode="drive" data-image="${esc(x.drive)}">S minulou verzí</button>
+  <button type="button" aria-pressed="false" data-mode="pred" data-image="${esc(x.pred)}">S originálem</button>
+ </div><p class="zmena">${esc(x.zmena)}${x.id==='fin_0614'?' <a class="textlink" href="#s1">Zobrazit plánek</a>':''}</p>`:'';
+ return `<div class="pol${x.siroky?' siroky':''}"><div class="h"><h3>${esc(x.nazev)}</h3><button data-lb="${list}" data-i="${i}">⤢ zvětšit</button></div>
+ <div class="cmp${x.drive?' full':''}"><img src="${x.src}" alt="${esc(x.nazev)}" loading="lazy"><img class="pred"${x.drive?'':` src="${x.pred}"`} alt="" loading="lazy"><div class="bar"></div><span class="lb l1">${l1}</span><span class="lb l2">${l2}</span><input type="range" min="0" max="100" value="50" aria-label="Porovnat se současným stavem"></div>${modes}${talk(LISTY[list][i][2])}</div>`}
 const LISTY={};
 function sekce(id,arr,l1,l2){LISTY[id]=arr.map(x=>[x.src,x.nazev+' · '+l2,register('foto-'+x.id,x.src,x.nazev+' · '+l2)]);$('#'+id).innerHTML=arr.map((x,i)=>pol(x,l1,l2,id,i)).join('')}
 function galerie(id,ids,dir,nazev,limit){let vse=false;const kresli=()=>{const L=vse?ids:ids.slice(0,limit);
@@ -205,6 +224,16 @@ function stavba(){
  sekce('ext',D.exterier,'Současný stav','Vizualizace – návrh');sekce('int',D.interier,'Současný stav','Vizualizace – návrh');sekce('cist',D.vycistene,'Původní fotka','Vyčištěno');
  galerie('gpt',D.gpt,'foto/u','Upravená fotka',12);galerie('real',D.fotky.map(f=>f.id),'foto','Fotka bez úprav',16);
  $('#dl').href=D.stahnout;
+ $$('[data-mode]').forEach(b=>b.onclick=()=>{
+  const c=b.closest('.pol').querySelector('.cmp'),r=c.querySelector('input'),mode=b.dataset.mode;
+  b.parentElement.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+  c.classList.toggle('full',mode==='final');
+  if(mode==='final')return;
+  c.querySelector('.pred').src=b.dataset.image;
+  c.querySelector('.l1').textContent=mode==='drive'?'Předchozí návrh':'Současný stav';
+  r.setAttribute('aria-label',mode==='drive'?'Porovnat s předchozím návrhem':'Porovnat se současným stavem');
+  r.value=50;r.dispatchEvent(new Event('input'));
+ });
  $$('.cmp input').forEach(r=>r.oninput=()=>{const c=r.closest('.cmp');c.querySelector('.pred').style.clipPath=`inset(0 ${100-r.value}% 0 0)`;c.querySelector('.bar').style.left=r.value+'%'});
  wireLB()}
 
