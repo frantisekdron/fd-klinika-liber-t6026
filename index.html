@@ -1,124 +1,60 @@
 <!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive"><title>Terapeutická klinika Libeř · fotky a vizualizace</title>
+<meta name="robots" content="noindex,nofollow,noarchive"><title>Terapeutická klinika Libeř · finální vizualizace</title>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--g:#2C4A40;--b:#A0683F;--ink:#1E2925;--tx:#4B5853;--pap:#F6F3EC;--san:#ECE6D9;--sal:#DDE4DC;--ln:#D9D2C3;--bl:#D9A57C}
+:root{--g:#2C4A40;--b:#A0683F;--ink:#1E2925;--tx:#4B5853;--pap:#F6F3EC;--san:#ECE6D9;--sal:#DDE4DC;--ln:#D9D2C3}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;overflow-x:hidden;background:var(--pap);color:var(--tx);font:15.5px/1.6 Inter,system-ui,sans-serif}
 .w{max-width:1180px;margin:0 auto;padding:0 24px}
 h1,h2,h3{font-family:'EB Garamond',serif;color:var(--ink);font-weight:500;margin:0}
-h1{font-size:40px;line-height:1.1}h2{font-size:34px}h3{font-size:24px}
+h1{font-size:40px;line-height:1.1}h2{font-size:32px}h3{font-size:21px}
 button{font:inherit;cursor:pointer}
 .top{padding:28px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.top img{height:38px}.who{font-size:13.5px;color:var(--tx)}.who b{color:var(--ink)}.who button{background:none;border:0;color:var(--b);text-decoration:underline;padding:0 0 0 6px}
-.hero{padding:30px 0 10px}.hero p{max-width:720px;font-size:17px;margin:12px 0 0}
-.kroky{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px 0 10px}
-.krok{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:18px 18px 16px}
-.krok i{font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--b);font-weight:600}
-.krok b{display:block;color:var(--ink);font-size:16px;margin:4px 0 2px}.krok span{font-size:13.5px}
-.krok.hot{background:var(--g);border-color:var(--g)}.krok.hot *{color:#fff!important}.krok.done{opacity:.6}
-section{padding:70px 0 10px}
-.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:22px;flex-wrap:wrap}
-.sh .n{font:600 13px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--b)}
-.sh p{max-width:640px;margin:8px 0 0}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1px solid var(--ln);background:#fff;border-radius:30px;padding:7px 15px;font-size:14px;color:var(--ink)}
-.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.stav{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:14px 18px;margin:0 0 18px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:14.5px}
-.stav b{color:var(--ink)}.stav .big{font:500 28px 'EB Garamond',serif;color:var(--g)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.ph{position:relative;border-radius:12px;overflow:hidden;background:#ddd;aspect-ratio:3/2;cursor:zoom-in}
-.ph{background:#e9e3d6}.ph img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .4s}.ph:hover img{transform:scale(1.02)}
-.ph .no{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.94);color:var(--ink);font-weight:600;font-size:12.5px;border-radius:20px;padding:2px 9px}
-.ph .sel{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:rgba(30,41,37,.35);color:#fff;font-size:17px;display:grid;place-items:center}
-.ph.on .sel{background:var(--g);border-color:var(--g)}.ph.on{outline:3px solid var(--g);outline-offset:-3px}
-.ph .who2{position:absolute;left:10px;bottom:10px;display:flex;gap:4px}
-.ph .who2 span,.ph .cc{background:rgba(255,255,255,.92);color:var(--ink);font-size:11.5px;font-weight:600;border-radius:20px;padding:2px 8px}
-.ph .cc{position:absolute;right:10px;bottom:10px}
-.koncept{display:grid;grid-template-columns:1.5fr 1fr;gap:30px;align-items:center;background:#fff;border:1px solid var(--ln);border-radius:18px;padding:26px;margin-bottom:30px}
-.koncept img{width:100%;border-radius:10px}
-.patro{font:600 13px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--tx);margin:44px 0 14px;display:flex;align-items:center;gap:12px}.patro:after{content:'';flex:1;height:1px;background:var(--ln)}
-.card{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:24px;margin:0 0 22px}
-.card.ma{border:2px solid var(--g)}
-.ch{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.num{font:500 42px/1 'EB Garamond',serif;color:var(--b);min-width:44px}
-.badge{font-size:12px;font-weight:600;letter-spacing:.06em;border-radius:20px;padding:5px 12px;background:var(--san);color:var(--ink)}
-.badge.v{background:var(--g);color:#fff}
-.pill{margin-left:auto;border:1.5px solid var(--b);color:var(--b);background:#fff;border-radius:30px;padding:8px 16px;font-weight:600;font-size:14px}
-.pill.open{background:var(--b);color:#fff}
-.pozn{display:none;margin:16px 0 0;background:var(--sal);border-radius:12px;padding:16px 20px;color:var(--ink);font-size:15px}
-.pozor{margin:16px 0 0;background:#FBEBD9;border:2px solid #A0683F;border-left-width:8px;border-radius:12px;padding:14px 18px;color:#3b2a1a;font-size:16px;line-height:1.5}.pozor b{display:block;color:#A0683F;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
-.pozn.open{display:block}.pozn small{display:block;color:var(--tx);margin-bottom:4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
-.dvoj{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-.dvoj figure{margin:0}.dvoj figcaption{font-size:13px;margin-top:6px}
-.dvoj .fr{border-radius:10px;overflow:hidden;background:#e9e3d6;height:440px;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
-.dvoj .fr img{max-width:100%;max-height:100%;width:auto;height:auto;display:block}
-.dvoj .nema{color:var(--tx);font-size:14px;cursor:default}
-.alt{display:flex;gap:6px;margin-top:6px}.alt img{width:64px;height:43px;object-fit:cover;border-radius:5px;cursor:pointer;opacity:.6;border:2px solid transparent}.alt img.on{opacity:1;border-color:var(--g)}
-.insp{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center;font-size:13px}.insp img{height:90px;border-radius:8px;cursor:zoom-in}
-.ver{margin-top:24px;border-top:1px solid var(--ln);padding-top:22px}
-.verh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.verh h3{font-size:26px}
-.vtabs{display:flex;gap:8px;margin:16px 0 12px;flex-wrap:wrap}
-.cist{margin-top:22px;border-top:1px solid var(--ln);padding-top:18px}
-.rozh{background:#fff;border:2px solid var(--g);border-radius:18px;padding:22px 24px;margin:26px 0 6px}.rozh h2{margin:0 0 6px;font-size:28px}
-.q{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--ln)}.q:first-of-type{border-top:0}
-.qn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px}.q.ok .qn{background:var(--g)}.q.ok{opacity:.75}
-.qb b{color:var(--ink);font-size:16px}.qg{font-size:13px;color:var(--b);margin-left:6px}.qd{font-size:14px;margin-top:2px}
-.vote{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.vote b{font-size:14px;color:var(--ink);margin-right:4px}
-.vote button{border:2px solid var(--c,var(--g));background:#fff;color:var(--ink);border-radius:30px;padding:6px 16px;font-weight:600;font-size:14px;cursor:pointer}
-.vote button.on{background:var(--c,var(--g));color:#fff}.vote button.on:before{content:'✓ '}.vote .likes{font-size:13px;margin-left:6px}
-.vsub{font-size:14px;color:var(--tx)}.ver{margin-top:18px}.verh h3{font-size:22px}
-.vt2{display:flex;gap:10px;margin:12px 0}.vt2 .vtab{flex:1;max-width:260px}
-.vt2 .vtab img{aspect-ratio:16/7}.vt2 .vtab span{padding:7px 10px;font-size:14px}.vt2 .vtab span i{width:24px;height:24px;font-size:13px}
-.cmp{max-width:900px}.vpop{font-size:14px;margin-top:8px}
-.herofoto{margin-top:14px;cursor:zoom-in;background:#e9e3d6;border-radius:12px;overflow:hidden;text-align:center}.herofoto img{max-height:420px;max-width:100%;display:inline-block;vertical-align:top}
-.thumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-top:16px;font-size:12.5px}.thumbs>span{align-self:center;color:var(--tx);margin-right:2px}
-.thumbs figure{margin:0;cursor:zoom-in}.thumbs img{height:84px;border-radius:6px;display:block}.thumbs figcaption{font-size:11.5px;color:var(--tx);margin-top:2px}
-details.kd{margin-top:14px}details.kd summary,details.old summary{cursor:pointer;font-weight:600;color:var(--ink);font-size:14px;padding:6px 0}
-details.kd .kom{margin-top:6px}details.old{margin-top:14px;border-top:1px solid var(--ln);padding-top:8px}
-@media(max-width:700px){.vt2{flex-direction:column}.vt2 .vtab{max-width:none}.thumbs img{height:64px}}
-.vhint{font-size:13.5px;color:var(--b);font-weight:600;margin:16px 0 0}
-.vtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.vtab{border:3px solid transparent;border-radius:14px;padding:0;text-align:left;color:var(--ink);font-size:14px;overflow:hidden;background:var(--c);transition:transform .15s;position:relative}
-.vtab:hover{transform:translateY(-2px)}.vtab img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
-.vtab span{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff;font-weight:600;font-size:15px}.vtab span i{font-style:normal;background:#fff;color:var(--c);border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:15px}
-.vtab.on{border-color:var(--ink);box-shadow:0 0 0 3px var(--c)}.vtab.on:after{content:'Zobrazeno';position:absolute;top:8px;right:8px;background:var(--ink);color:#fff;font-size:11px;border-radius:20px;padding:2px 8px}
-.vote{margin-top:16px;background:var(--pap);border-radius:14px;padding:14px 16px}.vote h4{margin:0 0 8px;font-size:14px;color:var(--ink)}
-.herocard{border:2px dashed var(--b)!important}.nase{margin:16px 0 0;background:#f4e9df;border-radius:12px;padding:16px 20px;color:var(--ink);font-size:15px}.nase small{display:block;color:var(--b);margin-bottom:4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
-details.old{margin-top:20px;border-top:1px solid var(--ln);padding-top:14px}details.old summary{cursor:pointer;font-weight:600;color:var(--tx)}
-.cmp{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:3/2;background:#000;user-select:none}
+.top img{height:38px}.who{font-size:13.5px}.who b{color:var(--ink)}.who button{background:none;border:0;color:var(--b);text-decoration:underline;padding:0 0 0 6px}
+.hero{padding:26px 0 0}.hero p{max-width:760px;font-size:17px;margin:12px 0 0}
+.obsah{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.obsah a{border:1px solid var(--ln);background:#fff;border-radius:30px;padding:7px 15px;font-size:14px;color:var(--ink);text-decoration:none}
+.obsah a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+section{padding:60px 0 0}
+.sh{margin-bottom:20px}.sh .n{font:600 13px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--b)}.sh p{max-width:720px;margin:8px 0 0}
+.card{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:22px}
+.park{border:2px solid var(--b)}.park img{width:100%;display:block;border-radius:10px;cursor:zoom-in}
+.park .txt{margin:14px 0 0;font-size:15.5px;color:var(--ink)}
+.dvoj{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pol{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:14px}.pol.siroky{grid-column:1/-1}
+.pol .h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 10px}
+.pol .h button{background:none;border:1px solid var(--ln);border-radius:20px;padding:3px 11px;font-size:13px;color:var(--ink)}
+.cmp{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:3/2;background:#000;user-select:none}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cmp .pred{clip-path:inset(0 50% 0 0)}
 .cmp .bar{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;pointer-events:none}
 .cmp .bar:after{content:'⟷';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:var(--ink);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-size:18px}
-.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
-.cmp .lb{position:absolute;top:12px;font-size:12px;font-weight:600;background:rgba(255,255,255,.9);color:var(--ink);padding:3px 10px;border-radius:20px}
-.cmp .l1{left:12px}.cmp .l2{right:12px;background:var(--g);color:#fff}
-.vpop{margin:10px 0 0;font-size:14.5px}
-.like{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.like button{border:2px solid var(--c,var(--g));background:#fff;color:var(--ink);border-radius:30px;padding:8px 18px;font-weight:600;font-size:14px}
-.like button.on{background:var(--c,var(--g));color:#fff}.like button.on:before{content:'✓ '}
-.likes{font-size:13px;margin-top:6px}
-.kom{margin-top:22px;background:var(--pap);border-radius:14px;padding:16px 18px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .lb{position:absolute;top:10px;font-size:12px;font-weight:600;background:rgba(255,255,255,.92);color:var(--ink);padding:3px 10px;border-radius:20px;pointer-events:none}
+.cmp .l1{left:10px}.cmp .l2{right:10px;background:var(--g);color:#fff}
+.ug{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ug figure{margin:0;border-radius:10px;overflow:hidden;background:#e9e3d6;cursor:zoom-in;position:relative}
+.ug img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;transition:transform .4s}.ug figure:hover img{transform:scale(1.03)}
+.ug .no{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.94);color:var(--ink);font-weight:600;font-size:12px;border-radius:20px;padding:1px 8px}
+.vic{display:block;margin:16px auto 0;border:1px solid var(--ln);background:#fff;border-radius:30px;padding:8px 18px;color:var(--ink)}
+.dlr{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}.dlb{background:var(--g);color:#fff;text-decoration:none;border-radius:30px;padding:11px 22px;font-weight:600;font-size:15px}.dlb:hover{background:var(--ink)}.dlr span{font-size:13.5px}
+.pozn{font-size:13px;margin:12px 0 0}
+.kom{margin-top:18px;background:var(--pap);border-radius:14px;padding:16px 18px}
 .kom h4{margin:0 0 8px;font-size:14px;color:var(--ink)}
 .c{padding:9px 0;border-bottom:1px solid var(--ln);font-size:14.5px}.c:last-of-type{border-bottom:0}
-.c .m{font-size:12.5px;color:var(--tx)}.c .m b{color:var(--ink)}.c .tg{background:var(--san);border-radius:10px;padding:1px 7px;font-size:11.5px;margin-left:6px}
+.c .m{font-size:12.5px}.c .m b{color:var(--ink)}
 .c .re{background:none;border:0;color:var(--b);font-size:12.5px;padding:0 0 0 8px}
 .c.r{margin-left:22px;border-left:2px solid var(--ln);padding-left:10px}
 .f{display:flex;gap:8px;margin-top:10px;align-items:flex-start}
-.f textarea{flex:1;min-height:46px;border:1px solid var(--ln);border-radius:10px;padding:10px;font:inherit;font-size:14.5px;resize:vertical;background:#fff}
+.f textarea{flex:1;min-height:52px;border:1px solid var(--ln);border-radius:10px;padding:10px;font:inherit;font-size:14.5px;resize:vertical;background:#fff}
 .f button{background:var(--g);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:600}
-.f select{border:1px solid var(--ln);border-radius:10px;padding:10px;font:inherit;font-size:13px;background:#fff}
 .rep{font-size:12.5px;color:var(--b);margin-top:6px}
-.lbx{position:fixed;inset:0;background:rgba(20,26,23,.94);z-index:50;display:none;grid-template-columns:1fr 360px}
-.lbx.on{display:grid}.lbx .im{display:grid;place-items:center;padding:20px;position:relative}
-.lbx .im img{max-width:100%;max-height:calc(100vh - 40px);border-radius:6px}
-.lbx .side{background:var(--pap);padding:22px;overflow:auto}
+.lbx{position:fixed;inset:0;background:rgba(20,26,23,.95);z-index:50;display:none;place-items:center;padding:20px}
+.lbx.on{display:grid}.lbx img{max-width:100%;max-height:calc(100vh - 80px);border-radius:6px}
+.lbx .t{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;font-size:14px}
 .lbx .x{position:absolute;top:14px;left:18px;background:#fff;border:0;border-radius:30px;padding:7px 14px;font-weight:600}
 .lbx .nav{position:absolute;top:50%;background:rgba(255,255,255,.85);border:0;border-radius:50%;width:46px;height:46px;font-size:22px}
 .lbx .pv{left:18px}.lbx .nx{right:18px}
-.selbtn{width:100%;margin:12px 0;border:1.5px solid var(--g);background:#fff;color:var(--g);border-radius:12px;padding:11px;font-weight:600}
-.selbtn.on{background:var(--g);color:#fff}
 .login{position:fixed;inset:0;background:var(--pap);z-index:60;display:grid;place-items:center;padding:20px}
 .login .box{background:#fff;border:1px solid var(--ln);border-radius:20px;padding:34px;max-width:440px;width:100%}
 .login img{height:34px}.login h2{font-size:30px;margin:18px 0 6px}
@@ -129,16 +65,12 @@ details.old{margin-top:20px;border-top:1px solid var(--ln);padding-top:14px}deta
 .login input{width:100%;border:1px solid var(--ln);border-radius:12px;padding:12px;font:inherit;font-size:18px;letter-spacing:.3em;text-align:center}
 .login .go{width:100%;margin-top:12px;background:var(--g);color:#fff;border:0;border-radius:12px;padding:13px;font-weight:600}
 .login .err{color:#b4503a;font-size:13.5px;min-height:20px;margin-top:8px}
-.ug{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.ug figure{margin:0;border-radius:10px;overflow:hidden;aspect-ratio:3/2;background:#e9e3d6;cursor:zoom-in}.ug img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.ug figure:hover img{transform:scale(1.02)}
-.dlr{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:20px}.dlb{background:var(--g);color:#fff;text-decoration:none;border-radius:30px;padding:12px 22px;font-weight:600;font-size:15px}.dlb:hover{background:var(--ink)}.dlr span{font-size:13.5px;color:var(--tx)}
-.dlp{font-size:13px;color:var(--tx);margin:14px 0 0}
-@media(max-width:860px){.ug{grid-template-columns:1fr 1fr}}
-footer{padding:60px 0 50px;font-size:13px;color:var(--tx)}
-@media(max-width:860px){.kroky{grid-template-columns:1fr 1fr}.koncept,.dvoj{grid-template-columns:1fr}.lbx{grid-template-columns:1fr;overflow:auto}.lbx .side{max-height:none}h1{font-size:32px}}
+footer{padding:60px 0 50px;font-size:13px}
+@media(max-width:860px){.dvoj{grid-template-columns:1fr}.ug{grid-template-columns:1fr 1fr}h1{font-size:32px}h2{font-size:27px}}
 </style></head><body>
 <div class="login" id="login"><div class="box">
 <img src="magda/fd-logo.png" alt="FrantišekDron"><h2>Terapeutická klinika Libeř</h2>
-<div>Společný prostor pro fotky, Magdin návrh a naše vizualizace. Vyberte, kdo jste, a zadejte kód z e-mailu.</div>
+<div>Finální vizualizace a fotky. Vyberte, kdo jste, a zadejte kód z e-mailu.</div>
 <div class="ppl" id="ppl"></div>
 <input id="pin" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off">
 <button class="go" id="go">Vstoupit</button><div class="err" id="err"></div>
@@ -147,50 +79,43 @@ footer{padding:60px 0 50px;font-size:13px;color:var(--tx)}
 <div class="w">
 <div class="top"><img src="magda/fd-logo.png" alt="FrantišekDron"><div class="who" id="who"></div></div>
 <div class="hero"><h1>Terapeutická klinika Libeř</h1>
-<p>Níž je všechno k prohlédnutí. Nahoře jsou otázky, na které od vás potřebujeme odpověď – stačí kliknout.</p>
-<div class="rozh" id="rozh"></div></div>
+<p>Finální vizualizace. Nahoře je návrh parkování, který ještě potřebujeme s vámi dořešit. U každé vizualizace posuvníkem porovnáte současný stav a návrh.</p>
+<nav class="obsah"><a href="#s1">1 Parkování</a><a href="#s2">2 Exteriér</a><a href="#s3">3 Interiér</a><a href="#s4">4 Vyčištěné fotky</a><a href="#s5">5 Upravené fotky exteriéru</a><a href="#s6">6 Fotky bez úprav</a></nav></div>
 
-<section id="s1"><div class="sh"><div><div class="n">1 · Fotky současného stavu</div><h2>Vyberte, co chcete vizualizovat</h2>
-<p>Kroužkem ✓ vyberte fotky k vizualizaci. V objednávce jsou <b id="obj"></b>, <span id="cn"></span>.</p></div>
-<div class="chips" id="chips"></div></div>
-<div class="stav" id="stav"></div>
-<div class="grid" id="grid"></div><div style="text-align:center;margin-top:14px"><button class="chip" id="vic"></button></div></section>
+<section id="s1"><div class="sh"><div class="n">1 · K dořešení</div><h2>Parkování a chodníky</h2></div>
+<div class="card park"><img id="parkimg" alt="Návrh parkování shora"><div class="txt" id="parktxt"></div>
+<div class="kom" data-kom="park" data-title="Vaše odpovědi k parkování"></div></div></section>
 
-<section id="s1u"><div class="sh"><div><div class="n">Navíc k fotkám</div><h2>Upravené fotky ke stažení</h2>
-<p>Všech 89 fotek z focení 10. prosince jsme navíc upravili: místo sněhu jarní zeleň, teplejší světlo a sjednocená obloha, interiéry jsou jemně srovnané. Níž je ukázka, celou sadu v plném rozlišení si stáhnete jedním odkazem.</p></div></div>
-<div class="card"><div class="ug"><figure data-zoom="foto/u/v/DJI_20261210105918_0599_D.jpg"><img src="foto/u/n/DJI_20261210105918_0599_D.jpg" alt="Z dronu – zahrada a parkování" loading="lazy"></figure><figure data-zoom="foto/u/v/DJI_20261210105738_0586_D.jpg"><img src="foto/u/n/DJI_20261210105738_0586_D.jpg" alt="Z dronu – čelní pohled" loading="lazy"></figure><figure data-zoom="foto/u/v/DJI_20261210110129_0614_D.jpg"><img src="foto/u/n/DJI_20261210110129_0614_D.jpg" alt="Z dronu – příjezd" loading="lazy"></figure><figure data-zoom="foto/u/v/DJI_20261210110259_0625_D.jpg"><img src="foto/u/n/DJI_20261210110259_0625_D.jpg" alt="Zahradní průčelí" loading="lazy"></figure><figure data-zoom="foto/u/v/DJI_20261210110408_0633_D.jpg"><img src="foto/u/n/DJI_20261210110408_0633_D.jpg" alt="Dům a pole" loading="lazy"></figure><figure data-zoom="foto/u/v/DJI_20261210110547_0639_D.jpg"><img src="foto/u/n/DJI_20261210110547_0639_D.jpg" alt="Panorama obce" loading="lazy"></figure><figure data-zoom="foto/u/v/P1196872.jpg"><img src="foto/u/n/P1196872.jpg" alt="Hlavní prostor" loading="lazy"></figure><figure data-zoom="foto/u/v/P1196914.jpg"><img src="foto/u/n/P1196914.jpg" alt="Terapeutovna" loading="lazy"></figure></div>
-<div class="dlr"><a class="dlb" href="https://mab.to/t/j0XQedyKL0i/eu1" target="_blank" rel="noopener">Stáhnout všech 89 upravených fotek</a><span>JPEG v plném rozlišení · 1,4 GB · přes MyAirBridge</span></div>
-<p class="dlp">Tráva a povrchy, které byly v den focení pod sněhem, jsou na upravených fotkách dokreslené. Jde o úpravu pro prezentaci, ne o záznam stavu 10. 12.</p></div></section>
+<section id="s2"><div class="sh"><div class="n">2 · Vizualizace</div><h2>Exteriér</h2></div><div class="dvoj" id="ext"></div></section>
+<section id="s3"><div class="sh"><div class="n">3 · Vizualizace</div><h2>Interiér</h2></div><div class="dvoj" id="int"></div></section>
+<section id="s4"><div class="sh"><div class="n">4 · Fotky</div><h2>Vyčištěné fotky</h2><p>Skutečný stav místností, jen bez věcí, které tam nepatří. Posuvníkem porovnáte s původní fotkou.</p></div><div class="dvoj" id="cist"></div></section>
 
-<section id="s2"><div class="sh"><div><div class="n">2 · Magdin návrh a naše vizualizace</div><h2>Pohled po pohledu</h2>
-<p>Magdina poznámka, naše fotky a vizualizace. Komentáře jsou pod každým pohledem.</p></div></div>
-<div class="koncept"><div><img src="magda/koncept.jpg" alt="Magdin barevný koncept" data-zoom="magda/koncept.jpg" style="cursor:zoom-in"></div>
-<div><div class="n" style="font:600 13px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--b)">Návrh Magdy Vidnerové</div>
-<h3 style="margin:6px 0 10px">Barevný koncept</h3>
-<p style="margin:0 0 10px">„Tmavě zelená a béžová a dřevo jako základ, jemné pastely v každé místnosti jako odlišení.“</p>
-<p style="margin:0;font-size:14px">Koncept držíme, jen v prémiovějších materiálech. Zelená linka zůstává.</p>
-<div class="like" data-like="koncept"></div><div class="likes" data-likes="koncept"></div></div></div>
-<div id="pohledy"></div></section>
+<section id="s5"><div class="sh"><div class="n">5 · Fotky</div><h2>Upravené fotky exteriéru</h2>
+<p>Fotky z focení 10. prosince upravené pro prezentaci: místo sněhu zeleň, teplejší světlo a sjednocená obloha.</p></div>
+<div class="card"><div class="ug" id="gpt"></div><button class="vic" id="gptvic"></button>
+<div class="dlr"><a class="dlb" id="dl" target="_blank" rel="noopener">Stáhnout celou upravenou sadu</a><span>všech 89 fotek včetně interiérů · JPEG v plném rozlišení · 1,4 GB · přes MyAirBridge</span></div>
+<p class="pozn">Tráva a povrchy, které byly v den focení pod sněhem, jsou na těchto fotkách dokreslené. Jde o úpravu pro prezentaci, ne o záznam stavu 10. 12.</p></div></section>
 
-<section id="s3"><div class="sh"><div><div class="n">3 · Design</div><h2>Co s designem</h2>
-<p>Obecné poznámky ke stylu, materiálům, nábytku nebo brandingu kliniky, které se týkají všech místností.</p></div></div>
-<div class="card"><div class="kom" style="margin:0;background:none;padding:0" data-kom="g"></div></div></section>
-<footer>FrantišekDron · Jan Goldšmíd · +420 723 707 958 · Všechny obrázky v sekci 2 označené „Vizualizace“ jsou návrhy vytvořené s pomocí AI, ne současný stav.</footer>
+<section id="s6"><div class="sh"><div class="n">6 · Fotky</div><h2>Fotky bez úprav</h2><p>Skutečný stav z focení 10. prosince 2026, bez jakýchkoli úprav obsahu.</p></div>
+<div class="card"><div class="ug" id="real"></div><button class="vic" id="realvic"></button></div></section>
+
+<section id="s7"><div class="sh"><div class="n">Připomínky</div><h2>Napište nám</h2><p>Cokoli k vizualizacím nebo fotkám. Odpovíme a případně upravíme.</p></div>
+<div class="card"><div class="kom" style="margin:0;background:none;padding:0" data-kom="fin" data-title="Připomínky"></div></div></section>
+
+<footer>FrantišekDron · Jan Goldšmíd · +420 723 707 958 · Obrázky označené „Vizualizace – návrh“ jsou návrhy vytvořené s pomocí AI, ne současný stav. Nákres parkování: hranice dle katastru, orientační · ortofoto © ČÚZK.</footer>
 </div>
 
-<div class="lbx" id="lbx"><div class="im"><button class="x" id="lx">✕ Zavřít</button><button class="nav pv" id="lp">‹</button><img id="li" alt=""><button class="nav nx" id="ln">›</button></div>
-<div class="side"><h3 id="lt"></h3><button class="selbtn" id="lsel"></button><div class="kom" style="margin:0" id="lk"></div></div></div>
+<div class="lbx" id="lbx"><button class="x" id="lx">✕ Zavřít</button><button class="nav pv" id="lp">‹</button><img id="li" alt=""><button class="nav nx" id="ln">›</button><div class="t" id="lt"></div></div>
 
 <script src="data.js"></script>
 <script>
 (function(){
-const D=window.D, T=D.topic, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const D=window.D,T=D.topic,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LIDE=[['Jan Prach','Terapeutická klinika Libeř'],['Magda Vidnerová','interiérová designérka'],['FrantišekDron','Jan Goldšmíd, fotograf a vizualizace']];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let ME=null; try{ME=JSON.parse(localStorage.getItem('liber-me')||'null')}catch(e){}
-const C=[]; const seen=new Set();
-const key=c=>c.s+'|'+c.n+'|'+c.d;
-function add(c){if(!c||!c.s||!c.n)return false;const k=key(c);if(seen.has(k))return false;seen.add(k);C.push(c);return true}
+let ME=null;try{ME=JSON.parse(localStorage.getItem('liber-me')||'null')}catch(e){}
+const C=[],seen=new Set();
+function add(c){if(!c||!c.s||!c.n)return false;const k=c.s+'|'+c.n+'|'+c.d;if(seen.has(k))return false;seen.add(k);C.push(c);return true}
 
 /* přihlášení */
 let pick=null;
@@ -202,138 +127,49 @@ $('#go').onclick=async()=>{if(!pick){$('#err').textContent='Vyberte prosím, kdo
  ME={n:pick};try{localStorage.setItem('liber-me',JSON.stringify(ME))}catch(e){}start()};
 $('#pin').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
 function start(){$('#login').style.display='none';$('#who').innerHTML=`Přihlášen(a): <b>${esc(ME.n)}</b><button id="out">odhlásit</button>`;
- $('#out').onclick=()=>{try{localStorage.removeItem('liber-me')}catch(e){};location.reload()};load()}
-
-/* odeslání */
-async function send(c){c.n=ME.n;c.d=Date.now();add(c);render();
- try{await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:T,title:'Klinika Libeř – '+ME.n,message:JSON.stringify(c),click:location.href.split('#')[0]})})}catch(e){alert('Nepodařilo se odeslat, zkuste to prosím znovu.')}}
-
-/* výběr fotek: poslední stav každého člověka */
-function sel(){const m={};C.filter(c=>c.s==='sel').sort((a,b)=>a.d-b.d).forEach(c=>{try{m[c.n]=JSON.parse(c.t)}catch(e){}});return m}
-function mySel(){return new Set(sel()[ME.n]||[])}
-function toggle(id){const s=mySel();s.has(id)?s.delete(id):s.add(id);send({s:'sel',t:JSON.stringify([...s])})}
-function likes(id){const m={};C.filter(c=>c.s==='like:'+id).sort((a,b)=>a.d-b.d).forEach(c=>m[c.n]=c.t);return m}
-const ini=n=>n.split(' ').map(x=>x[0]).join('');
-
-/* komentáře */
-function kom(s,opts){const list=C.filter(c=>c.s===s).sort((a,b)=>a.d-b.d);
- const top=list.filter(c=>!c.r),reps=list.filter(c=>c.r);
- const one=(c,r)=>`<div class="c${r?' r':''}"><div class="m"><b>${esc(c.n)}</b> · ${new Date(c.d).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}${c.v?`<span class="tg">${esc(c.v)}</span>`:''}${r?'':`<button class="re" data-re="${c.d}" data-s="${s}">odpovědět</button>`}</div>${esc(c.t).replace(/\n/g,'<br>')}</div>`;
- let h=list.length?'':`<div class="c m" style="border:0">Zatím bez komentářů.</div>`;
- top.forEach(c=>{h+=one(c);reps.filter(r=>String(r.r)===String(c.d)).forEach(r=>h+=one(r,1))});
- const vs=opts&&opts.ver?`<select data-v>${opts.ver.map(v=>`<option>${esc(v)}</option>`).join('')}</select>`:'';
- return `<h4>${opts&&opts.title||'Komentáře'}</h4>${h}<div class="rep" data-rp hidden></div><div class="f"><textarea placeholder="Napište komentář…" data-t></textarea>${vs}<button data-send="${s}">Odeslat</button></div>`}
-function wire(root){root.querySelectorAll('[data-send]').forEach(b=>b.onclick=()=>{const box=b.closest('.kom'),t=box.querySelector('[data-t]').value.trim();if(!t)return;
-  const c={s:b.dataset.send,t};const v=box.querySelector('[data-v]');if(v)c.v=v.value;if(box.dataset.r)c.r=box.dataset.r;send(c)});
- root.querySelectorAll('[data-re]').forEach(b=>b.onclick=()=>{const box=b.closest('.kom');box.dataset.r=b.dataset.re;const rp=box.querySelector('[data-rp]');rp.hidden=false;rp.textContent='Odpovídáte na komentář · ';const x=document.createElement('a');x.href='#';x.textContent='zrušit';x.onclick=e=>{e.preventDefault();delete box.dataset.r;rp.hidden=true};rp.appendChild(x);box.querySelector('[data-t]').focus()})}
-
-/* sekce 1 */
-let FIL='vse',VSE=false;const KAT={vse:'Vše',interier:'Interiér',exterier:'Exteriér',dron:'Dron',vybrane:'Vybrané'};
-$('#obj').textContent=D.objednano;$('#cn').textContent=D.cena_navic;
-function grid(){const m=sel(),my=mySel(),all={};Object.entries(m).forEach(([n,l])=>l.forEach(id=>(all[id]=all[id]||[]).push(n)));
- $('#chips').innerHTML=Object.entries(KAT).map(([k,v])=>`<button class="chip${FIL===k?' on':''}" data-k="${k}">${v}${k==='vybrane'?' ('+Object.keys(all).length+')':''}</button>`).join('');
- $$('#chips .chip').forEach(b=>b.onclick=()=>{FIL=b.dataset.k;grid()});
- const L0=D.fotky.filter(f=>FIL==='vse'||(FIL==='vybrane'?all[f.id]:f.kat===FIL)),L=VSE||L0.length<=16?L0:L0.slice(0,16);$('#vic').hidden=L0.length<=16;$('#vic').textContent=VSE?'Zobrazit méně':'Zobrazit všech '+L0.length+' fotek';$('#vic').onclick=()=>{VSE=!VSE;grid()};
- $('#grid').innerHTML=L.map(f=>{const n=C.filter(c=>c.s==='f:'+f.id).length;return `<div class="ph${my.has(f.id)?' on':''}" data-id="${f.id}"><img src="foto/n/${f.id}.jpg" loading="lazy" alt=""><span class="no">${D.fotky.indexOf(f)+1}</span><button class="sel" data-sel="${f.id}">✓</button><div class="who2">${(all[f.id]||[]).map(n=>`<span title="${esc(n)}">${esc(ini(n))}</span>`).join('')}</div>${n?`<span class="cc">💬 ${n}</span>`:''}</div>`}).join('');
- $$('#grid .ph').forEach(p=>p.onclick=e=>{if(e.target.dataset.sel){e.stopPropagation();toggle(e.target.dataset.sel);return}openF(L.map(f=>f.id),p.dataset.id)});
- $('#stav').innerHTML=`<span class="big">${my.size}</span><span>vybráno vámi</span>`+Object.entries(m).filter(([n])=>n!==ME.n).map(([n,l])=>`<span>· <b>${esc(n)}</b>: ${l.length}</span>`).join('')+`<span style="margin-left:auto">Celkem různých fotek: <b>${Object.keys(all).length}</b></span>`}
+ $('#out').onclick=()=>{try{localStorage.removeItem('liber-me')}catch(e){};location.reload()};stavba();load()}
 
 /* lightbox */
 let LB=null;
-function openF(list,id){LB={list,i:list.indexOf(id),foto:true};showLB()}
-function openZ(src,t){LB={src,t};showLB()}
-function showLB(){const l=$('#lbx');l.classList.add('on');
- if(LB.foto){const id=LB.list[LB.i];$('#li').src='foto/v/'+id+'.jpg';$('#lt').textContent='Fotka č. '+(D.fotky.findIndex(f=>f.id===id)+1);$('#lsel').hidden=false;const on=mySel().has(id);$('#lsel').className='selbtn'+(on?' on':'');$('#lsel').textContent=on?'✓ Vybráno pro vizualizaci':'Vybrat pro vizualizaci';$('#lsel').onclick=()=>toggle(id);
-  $('#lk').innerHTML=kom('f:'+id);wire($('#lk'));$('#lp').hidden=$('#ln').hidden=false}
- else{$('#li').src=LB.src;$('#lt').textContent=LB.t||'';$('#lsel').hidden=true;$('#lk').innerHTML='';$('#lp').hidden=$('#ln').hidden=true}}
+function openLB(list,i){LB={list,i};showLB()}
+function showLB(){const x=LB.list[LB.i];$('#lbx').classList.add('on');$('#li').src=x[0];$('#lt').textContent=x[1]||'';$('#lp').hidden=$('#ln').hidden=LB.list.length<2}
 $('#lx').onclick=()=>{$('#lbx').classList.remove('on');LB=null};
 $('#lp').onclick=()=>{LB.i=(LB.i-1+LB.list.length)%LB.list.length;showLB()};$('#ln').onclick=()=>{LB.i=(LB.i+1)%LB.list.length;showLB()};
-document.addEventListener('keydown',e=>{if(!LB)return;if(e.key==='Escape'){$('#lx').click();return}if(LB.foto&&e.key==='ArrowLeft')$('#lp').click();if(LB.foto&&e.key==='ArrowRight')$('#ln').click()});
+$('#lbx').onclick=e=>{if(e.target.id==='lbx')$('#lx').click()};
+document.addEventListener('keydown',e=>{if(!LB)return;if(e.key==='Escape')$('#lx').click();if(e.key==='ArrowLeft')$('#lp').click();if(e.key==='ArrowRight')$('#ln').click()});
 
-/* sekce 2 */
-const OPEN={},VAR={},ALT={};
-function likeBox(id,labels){const m=likes(id),mine=m[ME.n];
- return {btn:labels.map(l=>`<button class="${mine===l?'on':''}" data-lk="${id}" data-val="${esc(l)}">${esc(l)}</button>`).join(''),
-  txt:Object.entries(m).map(([n,v])=>`<b>${esc(n)}</b>: ${esc(v)}`).join(' · ')}}
-const VC={A:'#5F7F68',B:'#2C4A40',C:'#A0683F','1':'#2C4A40','2':'#5F7F68'};
-function verBlock(p,v,old){const id=p.id+'-'+v.v,k=VAR[p.id+v.v]||v.var[0].k,cur=v.var.find(x=>x.k===k),m=likes(id);
- const body=`<div class="verh"><h3>Návrh ${esc(v.v)}</h3><span class="vsub">${esc(v.popis)}</span></div>
-  <div class="vt2">${v.var.map(x=>`<button class="vtab${x.k===k?' on':''}" style="--c:${VC[x.k]}" data-vt="${p.id+v.v}" data-k="${x.k}"><img src="${x.src}" alt=""><span><i>${esc(x.k)}</i>${esc(x.nazev)}</span></button>`).join('')}</div>
-  <div class="cmp"><img src="${cur.src}" alt=""><img class="pred" src="${cur.puvodni||v.puvodni}" alt=""><div class="bar"></div><span class="lb l1">Dnes</span><span class="lb l2" style="background:${VC[k]}">${v.pohledy?'Vizualizace – návrh':'Vizualizace '+esc(k)} · ${esc(cur.nazev)}</span><input type="range" min="0" max="100" value="50" aria-label="Porovnat"></div>
-  <div class="vpop">${esc(cur.popis)}</div>
-  ${v.pohledy||v.var.length===1?schval(id):`<div class="vote"><b>Vaše volba:</b>${v.var.map(x=>`<button class="${m[ME.n]==='Varianta '+x.k?'on':''}" style="--c:${VC[x.k]}" data-lk="${id}" data-val="Varianta ${x.k}">${x.k}</button>`).join('')}<span class="likes">${Object.entries(m).map(([n,t])=>`${esc(n)}: ${esc(t.replace('Varianta ',''))}`).join(' · ')}</span></div>`}`;
- return old?`<details class="old"><summary>Starší ${esc(v.v)}</summary><div class="ver">${body}</div></details>`:`<div class="ver">${body}</div>`}
-function schval(id){const m=likes(id);return `<div class="vote"><b>Vaše volba:</b>${['Schvaluji','Chci upravit'].map(o=>`<button class="${m[ME.n]===o?'on':''}" data-lk="${id}" data-val="${o}">${o}</button>`).join('')}<span class="likes">${Object.entries(m).map(([n,t])=>`${esc(n)}: ${esc(t)}`).join(' · ')}</span></div>`}
-function zakBlock(p){const z=p.zakres;return `<div class="ver"><div class="verh"><h3>Zákres návrhu</h3><span class="vsub">Parkování, plot, zeleň a terasa v2 zakreslené do skutečné fotky (${esc(z.datum)}). Posuvníkem porovnáte s dneškem.</span></div>
-  <div class="cmp"><img src="${z.po}" alt=""><img class="pred" src="${z.pred}" alt=""><div class="bar"></div><span class="lb l1">Dnes</span><span class="lb l2">Vizualizace – návrh</span><input type="range" min="0" max="100" value="50" aria-label="Porovnat"></div>
-  ${schval('zak-'+p.id)}</div>`}
-function cistBlock(p){return `<div class="cmp"><img src="${p.cist.po}" alt=""><img class="pred" src="${p.cist.pred}" alt=""><div class="bar"></div><span class="lb l1">Před</span><span class="lb l2">Vyčištěno na web</span><input type="range" min="0" max="100" value="50" aria-label="Porovnat"></div>`}
-const num=id=>D.fotky.findIndex(f=>f.id===id)+1;
-/* pořadí (Franta 12. 12.): vyčištěné fotky místností → vizualizace interiér → vizualizace exteriér */
-const EXT=['A','C','D','8','B'],isExt=p=>EXT.includes(p.id),maViz=p=>p.verze.length>0||!!p.zakres;
-function cistCard(p){return `<div class="card" id="c${p.id}"><div class="ch"><span class="num">${esc(p.id)}</span><h3>${esc(p.nazev)}</h3><span class="badge">Vyčištěná fotka</span><a href="#p${p.id}" class="qg">vizualizace a komentáře ↓</a></div>${cistBlock(p)}</div>`}
-function pohledy(){let h='';
- const sk=(t,arr)=>{if(!arr.length)return;h+=`<div class="patro">${t}</div>`;arr.forEach(p=>h+=typeof p==='string'?p:karta(p))};
- sk('Vyčištěné fotky místností',D.pohledy.filter(p=>p.cist).map(p=>maViz(p)?cistCard(p):p));
- sk('Vizualizace – interiér',D.pohledy.filter(p=>!isExt(p)&&!(p.cist&&!maViz(p))));
- sk('Vizualizace – exteriér',EXT.map(i=>D.pohledy.find(p=>p.id===i)).filter(Boolean));
- $('#pohledy').innerHTML=h;
- $$('[data-kd]').forEach(d=>d.ontoggle=()=>OPENK[d.dataset.kd]=d.open);
- $$('[data-po]').forEach(b=>b.onclick=()=>{OPEN[b.dataset.po]=!OPEN[b.dataset.po];pohledy();koms()});
- $$('[data-vt]').forEach(b=>b.onclick=()=>{VAR[b.dataset.vt]=b.dataset.k;pohledy();koms()});
- $$('.cmp input').forEach(r=>r.oninput=()=>{const c=r.closest('.cmp');c.querySelector('.pred').style.clipPath=`inset(0 ${100-r.value}% 0 0)`;c.querySelector('.bar').style.left=r.value+'%'})}
-function karta(p){let h='';
-  const ma=p.verze.length,last=p.verze[p.verze.length-1],nk=C.filter(c=>c.s==='v:'+p.id).length;
-  h+=`<div class="card${ma||p.zakres?' ma':''}${p.hero?' herocard':''}" id="p${p.id}"><div class="ch"><span class="num">${esc(p.id)}</span><h3>${esc(p.nazev)}</h3>
-  ${ma?`<span class="badge v">Vizualizace ${esc(last.v)}</span>`:p.zakres?`<span class="badge v">Zákres návrhu</span>`:p.hero?`<span class="badge" style="background:#f4e9df">Čeká na terasu a parkování</span>`:p.cist?`<span class="badge">Vyčištěná fotka</span>`:`<span class="badge">Zatím jen fotky</span>`}
-  ${p.puvodne?`<span class="badge" title="Označení v Magdině e-mailu">u Magdy ${esc(p.puvodne)}</span>`:''}
-  ${p.pozn?`<button class="pill${OPEN[p.id]?' open':''}" data-po="${p.id}">Magdina poznámka ${OPEN[p.id]?'▴':'▾'}</button>`:''}</div>
-  ${p.pozn?`<div class="pozn${OPEN[p.id]?' open':''}"><small>Magda Vidnerová, 9. 12. 2026</small>„${esc(p.pozn)}“</div>`:''}
-  ${p.pozn_nase?`<div class="nase">${esc(p.pozn_nase)}</div>`:''}
-  ${p.pozor?`<div class="pozor"><b>⚠ Pozor</b>${esc(p.pozor)}</div>`:''}`;
-  if(p.zakres&&!ma)h+=zakBlock(p);else if(p.hero&&!p.zakres)h+=`<div class="herofoto" data-zoom="foto/v/${p.nase[0]}.jpg"><img src="foto/v/${p.nase[0]}.jpg" alt=""></div>`;
-  if(ma){h+=verBlock(p,last,0);p.verze.slice(0,-1).reverse().forEach(v=>h+=verBlock(p,v,1));if(p.zakres)h+=`<details class="old"><summary>Starší v1</summary>${zakBlock(p)}</details>`}
-  else if(p.cist)h+=cistBlock(p);
-  const th=[];if(p.magda_foto)th.push([`magda/${p.magda_foto}.jpg`,'Magda']);
-  if(!p.hero)p.nase.forEach(x=>th.push([`foto/v/${x}.jpg`,'č. '+num(x),`foto/n/${x}.jpg`]));
-  (p.insp||[]).forEach(i=>th.push([`magda/${i}.jpg`,'inspirace']));
-  if(th.length)h+=`<div class="thumbs"><span>Podklady:</span>${th.map(t=>`<figure data-zoom="${t[0]}"><img src="${t[2]||t[0]}" alt=""><figcaption>${t[1]}</figcaption></figure>`).join('')}</div>`;
-  const vers=ma?['k celému pohledu',...p.verze.slice().reverse().flatMap(v=>v.var.map(x=>v.v+' · '+x.k))]:null;
-  h+=`<details class="kd" data-kd="${p.id}"${OPENK[p.id]?' open':''}><summary>💬 Komentáře${nk?' ('+nk+')':''}</summary><div class="kom" data-kom="v:${p.id}" data-ver='${vers?JSON.stringify(vers).replace(/'/g,'&#39;'):''}'></div></details></div>`;
- return h}
-const OPENK={};
-/* K rozhodnutí */
-const Q=[
- {id:'A-v2',t:'Hlavní záběr v2',d:'Podle vašich připomínek: záběr oříznutý na kliniku, živý plot rovně za parkovacími místy a dlažba podél celého parkoviště. K dispozici i celý záběr. Stejné parkoviště je i v pohledech C a D. Parkovací místo u zadní stěny zatím chybí, viz poznámka.',o:['Schvaluji','Chci upravit'],go:'pA'},
- {id:'zak-A',t:'Hlavní záběr a zákres pozemku',d:'Parkování, plot, zeleň a terasa v2 zakreslené do záběru z dronu. Stejný návrh je i v pohledech C a D.',o:['Schvaluji','Chci upravit'],go:'pA'},
- {id:'8-v2',t:'Terasa v2',d:'Z varianty C a s víc zelení: lavice s polštáři, 3 bistro stolky, strom v květináči, levandule, trávy, hortenzie.',o:['Schvaluji','Chci upravit'],go:'p8'},
- {id:'1-v3',t:'Terapeutovna v3',d:'Z varianty B: světla zapuštěná do stropu, dřevěný obklad až k oknu.',o:['Schvaluji','Chci upravit'],go:'p1'},
- {id:'2-v2',t:'Recepce v2',d:'Pult odsazený od zdi, aby se dalo projít za pult k židli. Dva pohledy.',o:['Schvaluji','Chci upravit'],go:'p2'},
- {id:'2-v1',t:'Recepce',d:'Pult pod schodištěm, průchody vyplněné knihovnou. Dva pohledy.',o:['Schvaluji','Chci upravit'],go:'p2'},
- {id:'7-v2',t:'Hlavní prostor v2',d:'Stejné zařízení jako ve v1, jen úhledné závěsy.',o:['Schvaluji','Chci upravit'],go:'p7'},
- {id:'7-v1',t:'Hlavní prostor',d:'Společná místnost: lavice pod oknem, kulatý stůl, bez radiátoru.',o:['Schvaluji','Chci upravit'],go:'p7'},
- {id:'4-v1',t:'Herna a čekárna v podkroví',d:'Vpředu čekárna, vzadu herní zóna, podlaha laminát. Dva pohledy.',o:['Schvaluji','Chci upravit'],go:'p4'},
- {id:'cist2',t:'Vyčištěné fotky po vašich připomínkách',d:'U bodů 2, 3, 4, 5 a 7 jsme zapracovali vaše připomínky (před / po v každém bodě).',o:['Ano, takhle na web','Chci upravit (napíšu do komentáře)'],go:'p3'}];
-/* otázka jen k tomu, co na stránce opravdu je (zákres, verze pohledu) */
-function qOk(q){if(!q.id)return true;let m=q.id.match(/^zak-(\w+)$/);if(m){const p=D.pohledy.find(x=>x.id===m[1]);return !!(p&&p.zakres&&!p.verze.length)}
- m=q.id.match(/^(\w+)-(v\d+)$/);if(m){const p=D.pohledy.find(x=>x.id===m[1]);return !!(p&&p.verze.length&&p.verze[p.verze.length-1].v===m[2])}return true}
-function rozh(){const my=mySel().size;
- $('#rozh').innerHTML=`<h2>K rozhodnutí</h2>`+Q.filter(qOk).map((q,i)=>{const m=q.id?likes(q.id):{},mine=m[ME.n],done=q.id?!!mine:(q.ceka?false:my>0);
-  return `<div class="q${done?' ok':''}"><span class="qn">${done?'✓':i+1}</span><div class="qb"><b>${esc(q.t)}</b> <a href="#${q.go}" class="qg">ukázat ↓</a><div class="qd">${esc(q.d)}</div>
-  ${q.id?`<div class="vote">${q.o.map(o=>`<button class="${mine===o?'on':''}" ${/Varianta/.test(o)?`style="--c:${VC[o.slice(-1)]}"`:''} data-lk="${q.id}" data-val="${esc(o)}">${esc(o)}</button>`).join('')}<span class="likes">${Object.entries(m).filter(([n])=>n!==ME.n).map(([n,t])=>`${esc(n)}: ${esc(t)}`).join(' · ')}</span></div>`:q.ceka?`<div class="qd" style="color:var(--b);font-weight:600">Čekáme od vás</div>`:`<div class="qd">Vybráno vámi: <b>${my}</b></div>`}</div></div>`}).join('')}
-function koms(){$$('[data-kom]').forEach(k=>{const keep=k.querySelector('[data-t]')?.value||'',r=k.dataset.r;let o={};
-  if(k.dataset.ver)o.ver=JSON.parse(k.dataset.ver).map(v=>v);if(k.dataset.kom==='g')o.title='Poznámky k designu';
-  k.innerHTML=kom(k.dataset.kom,o);k.classList.add('kom');const t=k.querySelector('[data-t]');if(t)t.value=keep;wire(k)});
- const lk=likeBox('koncept',['Koncept schvaluji','Chci upravit']);$('[data-like=koncept]').innerHTML=lk.btn;$('[data-likes=koncept]').innerHTML=lk.txt;
- $$('[data-lk]').forEach(b=>b.onclick=()=>send({s:'like:'+b.dataset.lk,t:b.dataset.val}));
- $$('[data-zoom]').forEach(z=>z.onclick=()=>openZ(z.dataset.zoom,''))}
-function render(){const typing=document.activeElement&&document.activeElement.matches('textarea');if(typing&&render.busy)return;
- grid();rozh();pohledy();koms();if(LB&&LB.foto)showLB()}
+/* posuvník: vizualizace vpravo, originál vlevo */
+function pol(x,l1,l2,list,i){return `<div class="pol${x.siroky?' siroky':''}"><div class="h"><h3>${esc(x.nazev)}</h3><button data-lb="${list}" data-i="${i}">⤢ zvětšit</button></div>
+ <div class="cmp"><img src="${x.src}" alt="${esc(x.nazev)}" loading="lazy"><img class="pred" src="${x.pred}" alt="" loading="lazy"><div class="bar"></div><span class="lb l1">${l1}</span><span class="lb l2">${l2}</span><input type="range" min="0" max="100" value="50" aria-label="Porovnat se současným stavem"></div></div>`}
+const LISTY={};
+function sekce(id,arr,l1,l2){LISTY[id]=arr.map(x=>[x.src,x.nazev+' · '+l2]);$('#'+id).innerHTML=arr.map((x,i)=>pol(x,l1,l2,id,i)).join('')}
+function galerie(id,ids,dir,nazev,limit){let vse=false;const kresli=()=>{const L=vse?ids:ids.slice(0,limit);
+  LISTY[id]=ids.map((b,i)=>[`${dir}/v/${b}.jpg`,nazev+' · '+(i+1)+' / '+ids.length]);
+  $('#'+id).innerHTML=L.map((b,i)=>`<figure data-lb="${id}" data-i="${i}"><img src="${dir}/n/${b}.jpg" alt="" loading="lazy"><span class="no">${i+1}</span></figure>`).join('');
+  const v=$('#'+id+'vic');v.hidden=ids.length<=limit;v.textContent=vse?'Zobrazit méně':'Zobrazit všech '+ids.length+' fotek';v.onclick=()=>{vse=!vse;kresli()};wireLB()};kresli()}
+function wireLB(){$$('[data-lb]').forEach(b=>b.onclick=()=>openLB(LISTY[b.dataset.lb],+b.dataset.i))}
+function stavba(){
+ $('#parkimg').src=D.parkovani.src;$('#parkimg').onclick=()=>openLB([[D.parkovani.src,'Návrh parkování shora']],0);$('#parktxt').textContent=D.parkovani.text;
+ sekce('ext',D.exterier,'Současný stav','Vizualizace – návrh');sekce('int',D.interier,'Současný stav','Vizualizace – návrh');sekce('cist',D.vycistene,'Původní fotka','Vyčištěno');
+ galerie('gpt',D.gpt,'foto/u','Upravená fotka',12);galerie('real',D.fotky.map(f=>f.id),'foto','Fotka bez úprav',16);
+ $('#dl').href=D.stahnout;
+ $$('.cmp input').forEach(r=>r.oninput=()=>{const c=r.closest('.cmp');c.querySelector('.pred').style.clipPath=`inset(0 ${100-r.value}% 0 0)`;c.querySelector('.bar').style.left=r.value+'%'});
+ wireLB()}
 
-async function load(){
- try{(await (await fetch('comments.json',{cache:'no-store'})).json()).forEach(add)}catch(e){}
- await poll();render();setInterval(async()=>{if(await poll()&&!(document.activeElement&&document.activeElement.matches('textarea')))render()},30000)}
+/* komentáře */
+async function send(c){c.n=ME.n;c.d=Date.now();add(c);koms();
+ try{await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:T,title:'Klinika Libeř – '+ME.n,message:JSON.stringify(c),click:location.href.split('#')[0]})})}catch(e){alert('Nepodařilo se odeslat, zkuste to prosím znovu.')}}
+function kom(s,title){const list=C.filter(c=>c.s===s).sort((a,b)=>a.d-b.d),top=list.filter(c=>!c.r),reps=list.filter(c=>c.r);
+ const one=(c,r)=>`<div class="c${r?' r':''}"><div class="m"><b>${esc(c.n)}</b> · ${new Date(c.d).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}${r?'':`<button class="re" data-re="${c.d}">odpovědět</button>`}</div>${esc(c.t).replace(/\n/g,'<br>')}</div>`;
+ let h=list.length?'':`<div class="c m" style="border:0">Zatím bez komentářů.</div>`;
+ top.forEach(c=>{h+=one(c);reps.filter(r=>String(r.r)===String(c.d)).forEach(r=>h+=one(r,1))});
+ return `<h4>${esc(title)}</h4>${h}<div class="rep" data-rp hidden></div><div class="f"><textarea placeholder="Napište komentář…" data-t></textarea><button data-send="${s}">Odeslat</button></div>`}
+function koms(){$$('[data-kom]').forEach(k=>{const keep=k.querySelector('[data-t]')?.value||'';k.innerHTML=kom(k.dataset.kom,k.dataset.title||'Komentáře');k.querySelector('[data-t]').value=keep;
+ k.querySelector('[data-send]').onclick=()=>{const t=k.querySelector('[data-t]').value.trim();if(!t)return;const c={s:k.dataset.kom,t};if(k.dataset.r){c.r=k.dataset.r;delete k.dataset.r}send(c)};
+ k.querySelectorAll('[data-re]').forEach(b=>b.onclick=()=>{k.dataset.r=b.dataset.re;const rp=k.querySelector('[data-rp]');rp.hidden=false;rp.textContent='Odpovídáte na komentář · ';const x=document.createElement('a');x.href='#';x.textContent='zrušit';x.onclick=e=>{e.preventDefault();delete k.dataset.r;rp.hidden=true};rp.appendChild(x);k.querySelector('[data-t]').focus()})})}
 async function poll(){let n=false;try{(await (await fetch(`https://ntfy.sh/${T}/json?poll=1&since=all`)).text()).split('\n').forEach(l=>{if(!l.trim())return;try{const m=JSON.parse(l);if(m.event!=='message')return;const c=JSON.parse(m.message);c.d=c.d||m.time*1000;if(add(c))n=true}catch(e){}})}catch(e){}return n}
+async function load(){try{(await (await fetch('comments.json',{cache:'no-store'})).json()).forEach(add)}catch(e){}
+ await poll();koms();setInterval(async()=>{if(await poll()&&!(document.activeElement&&document.activeElement.matches('textarea')))koms()},30000)}
 if(ME)start();
 })();
 </script></body></html>
