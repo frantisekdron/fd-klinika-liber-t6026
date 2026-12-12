@@ -67,6 +67,43 @@ section{padding:60px 0 0}
 .login .err{color:#b4503a;font-size:13.5px;min-height:20px;margin-top:8px}
 footer{padding:60px 0 50px;font-size:13px}
 @media(max-width:860px){.dvoj{grid-template-columns:1fr}.ug{grid-template-columns:1fr 1fr}h1{font-size:32px}h2{font-size:27px}}
+.obsah .cta{display:inline-flex;align-items:center;gap:7px;background:var(--g);border-color:var(--g);color:#fff;font-weight:600}
+.bubble{width:17px;height:17px;flex-shrink:0;vertical-align:middle}
+#komentare-exterier{scroll-margin-top:114px;margin:0 0 20px}
+#komentare-exterier h4{font-size:17px}
+.kom{min-width:0;overflow-wrap:anywhere;scroll-margin-top:18px}
+.kom .hint{font-size:14px;margin:0 0 12px}
+.f textarea{color:var(--ink);min-width:0;width:100%;font-size:16px;line-height:1.45}
+.f textarea:focus{outline:2px solid var(--g);outline-offset:1px}
+.f button:disabled{opacity:.6;cursor:progress}
+.status{font-size:14px;color:var(--g);font-weight:500}
+.status:not(:empty){margin-top:8px}
+.status.error{color:#993922}
+.rep button{background:none;color:inherit;border:0;text-decoration:underline}
+.talk{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;color:var(--g);background:var(--sal);border-radius:24px;padding:8px 15px;font-size:14px;font-weight:600;margin-top:12px}
+.talk:hover,.talk.has{background:var(--g);color:white}
+.ug>div{min-width:0}
+.ug .talk{font-size:13px;margin:5px 0 8px;padding:6px 10px}
+.lbx.on{grid-template-columns:minmax(0,1fr)}
+.lbx .talk{position:absolute;top:14px;right:18px;margin:0;background:white;color:var(--g)}
+dialog{background:white;color:var(--tx);border:none;border-radius:20px;max-width:min(1060px,94vw);width:100%;padding:0;max-height:92dvh;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(20,26,23,.76)}
+body:has(dialog[open]){overflow:hidden}
+.dialog-head{position:sticky;top:0;background:white;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:1;border-bottom:1px solid var(--ln)}
+.dialog-head h2{font-size:24px;line-height:1.15}
+.dialog-head button{border:1px solid var(--ln);border-radius:24px;background:white;padding:8px 14px;white-space:nowrap;color:var(--ink);font-size:14px}
+.dialog-body{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;padding:20px;align-items:start}
+.dialog-body img{width:100%;border-radius:10px;position:sticky;top:88px}
+.dialog-body .kom{margin-top:0}
+.dialog-body .f{flex-direction:column;align-items:end}
+.dialog-body textarea{min-height:100px}
+#threads{display:grid;gap:8px;margin-bottom:16px}
+#threads:empty{display:none}
+#threads :is(button,a){display:flex;text-decoration:none;align-items:center;gap:9px;color:var(--g);border:0;background:var(--sal);border-radius:10px;padding:10px 14px;text-align:left}
+#threads span{margin-left:auto;font-weight:600}
+@media(max-width:860px){.dialog-body{grid-template-columns:1fr;padding:12px;gap:12px}.dialog-body img{position:static;max-height:34dvh;object-fit:contain}.dialog-head{padding:10px 12px}.dialog-head h2{font-size:21px}}
+@media(max-width:600px){.w{padding:0 14px}.card{padding:14px}.kom{padding:14px}.f{flex-direction:column;align-items:end}.f button{width:100%}.pol .h h3{line-height:1.1}.pol .h button{white-space:nowrap}.ug .talk{gap:4px;padding:7px 8px;font-size:12px}.lbx .talk{font-size:13px;padding:9px 10px}.top{flex-wrap:wrap}.who{font-size:13px}.c.r{margin-left:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <div class="login" id="login"><div class="box">
 <img src="magda/fd-logo.png" alt="FrantišekDron"><h2>Terapeutická klinika Libeř</h2>
@@ -80,13 +117,18 @@ footer{padding:60px 0 50px;font-size:13px}
 <div class="top"><img src="magda/fd-logo.png" alt="FrantišekDron"><div class="who" id="who"></div></div>
 <div class="hero"><h1>Terapeutická klinika Libeř</h1>
 <p>Finální vizualizace. Nahoře je návrh parkování, který ještě potřebujeme s vámi dořešit. U každé vizualizace posuvníkem porovnáte současný stav a návrh.</p>
-<nav class="obsah"><a href="#s1">1 Parkování</a><a href="#s2">2 Exteriér</a><a href="#s3">3 Interiér</a><a href="#s4">4 Vyčištěné fotky</a><a href="#s5">5 Upravené fotky exteriéru</a><a href="#s6">6 Fotky bez úprav</a></nav></div>
+<nav class="obsah"><a class="cta" href="#komentare-exterier"><svg class="bubble" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2Z"/><path d="M8 9h8m-8 4h5"/></svg>Komentovat exteriér</a><a href="#s1">1 Parkování</a><a href="#s2">2 Exteriér</a><a href="#s3">3 Interiér</a><a href="#s4">4 Vyčištěné fotky</a><a href="#s5">5 Upravené fotky exteriéru</a><a href="#s6">6 Fotky bez úprav</a><a href="#s7">Přehled komentářů</a></nav></div>
 
 <section id="s1"><div class="sh"><div class="n">1 · K dořešení</div><h2>Parkování a chodníky</h2></div>
-<div class="card park"><img id="parkimg" alt="Návrh parkování shora"><div class="txt" id="parktxt"></div>
-<div class="kom" data-kom="park" data-title="Vaše odpovědi k parkování"></div></div></section>
+<div class="card park"><img id="parkimg" width="2560" height="1200" style="height:auto" alt="Návrh parkování shora"><div class="txt" id="parktxt"></div>
+<div class="kom" id="komentare-parkovani" data-kom="park" data-title="Vaše odpovědi k parkování"></div></div></section>
 
-<section id="s2"><div class="sh"><div class="n">2 · Vizualizace</div><h2>Exteriér</h2></div><div class="dvoj" id="ext"></div></section>
+<section id="s2"><div class="sh"><div class="n">2 · Vizualizace</div><h2>Exteriér</h2></div>
+<div class="card kom" id="komentare-exterier" data-kom="ext" data-title="Připomínky k exteriéru" style="background:white">
+<h4>Připomínky k exteriéru</h4>
+<p class="hint">Sem napište, co změnit třeba na plotu nebo osvětlení. Ke konkrétnímu pohledu můžete napsat komentář přímo pod fotkou.</p>
+</div>
+<div class="dvoj" id="ext"></div></section>
 <section id="s3"><div class="sh"><div class="n">3 · Vizualizace</div><h2>Interiér</h2></div><div class="dvoj" id="int"></div></section>
 <section id="s4"><div class="sh"><div class="n">4 · Fotky</div><h2>Vyčištěné fotky</h2><p>Skutečný stav místností, jen bez věcí, které tam nepatří. Posuvníkem porovnáte s původní fotkou.</p></div><div class="dvoj" id="cist"></div></section>
 
@@ -99,14 +141,19 @@ footer{padding:60px 0 50px;font-size:13px}
 <section id="s6"><div class="sh"><div class="n">6 · Fotky</div><h2>Fotky bez úprav</h2><p>Skutečný stav z focení 10. prosince 2026, bez jakýchkoli úprav obsahu.</p></div>
 <div class="card"><div class="ug" id="real"></div><button class="vic" id="realvic"></button></div></section>
 
-<section id="s7"><div class="sh"><div class="n">Připomínky</div><h2>Napište nám</h2><p>Cokoli k vizualizacím nebo fotkám. Odpovíme a případně upravíme.</p></div>
-<div class="card"><div class="kom" style="margin:0;background:none;padding:0" data-kom="fin" data-title="Připomínky"></div></div></section>
+<section id="s7"><div class="sh"><div class="n">Připomínky</div><h2>Přehled komentářů</h2></div>
+<div id="threads"></div>
+<div class="card"><div class="kom" style="margin:0;background:none;padding:0" data-kom="fin" data-title="Obecné připomínky"></div></div></section>
 
 <footer>FrantišekDron · Jan Goldšmíd · +420 723 707 958 · Obrázky označené „Vizualizace – návrh“ jsou návrhy vytvořené s pomocí AI, ne současný stav. Nákres parkování: hranice dle katastru, orientační · ortofoto © ČÚZK.</footer>
 </div>
 
-<div class="lbx" id="lbx"><button class="x" id="lx">✕ Zavřít</button><button class="nav pv" id="lp">‹</button><img id="li" alt=""><button class="nav nx" id="ln">›</button><div class="t" id="lt"></div></div>
+<div class="lbx" id="lbx"><button class="talk" id="light-talk" aria-haspopup="dialog">Komentovat</button><button class="x" id="lx">✕ Zavřít</button><button class="nav pv" id="lp">‹</button><img id="li" alt=""><button class="nav nx" id="ln">›</button><div class="t" id="lt"></div></div>
 
+<dialog id="discussion" aria-labelledby="discussion-title">
+ <div class="dialog-head"><h2 id="discussion-title"></h2><button id="discussion-close" autofocus>✕ Zavřít</button></div>
+ <div class="dialog-body"><img id="discussion-photo" alt=""><div id="discussion-form"></div></div>
+</dialog>
 <script src="data.js"></script>
 <script>
 (function(){
@@ -115,7 +162,9 @@ const LIDE=[['Jan Prach','Terapeutická klinika Libeř'],['Magda Vidnerová','in
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let ME=null;try{ME=JSON.parse(localStorage.getItem('liber-me')||'null')}catch(e){}
 const C=[],seen=new Set();
-function add(c){if(!c||!c.s||!c.n)return false;const k=c.s+'|'+c.n+'|'+c.d;if(seen.has(k))return false;seen.add(k);C.push(c);return true}
+function add(c){if(!c||typeof c.s!=='string'||typeof c.n!=='string'||typeof c.t!=='string'||!Number.isSafeInteger(c.d))return false;
+ if(c.r!=null&&typeof c.r!=='string'&&typeof c.r!=='number')return false;
+ const k=c.s+'|'+c.n+'|'+c.d;if(seen.has(k))return false;seen.add(k);C.push(c);return true}
 
 /* přihlášení */
 let pick=null;
@@ -127,26 +176,29 @@ $('#go').onclick=async()=>{if(!pick){$('#err').textContent='Vyberte prosím, kdo
  ME={n:pick};try{localStorage.setItem('liber-me',JSON.stringify(ME))}catch(e){}start()};
 $('#pin').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
 function start(){$('#login').style.display='none';$('#who').innerHTML=`Přihlášen(a): <b>${esc(ME.n)}</b><button id="out">odhlásit</button>`;
- $('#out').onclick=()=>{try{localStorage.removeItem('liber-me')}catch(e){};location.reload()};stavba();load()}
+ $('#out').onclick=()=>{try{localStorage.removeItem('liber-me');localStorage.removeItem(cacheKey)}catch(e){};location.reload()};stavba();load()}
 
 /* lightbox */
 let LB=null;
 function openLB(list,i){LB={list,i};showLB()}
-function showLB(){const x=LB.list[LB.i];$('#lbx').classList.add('on');$('#li').src=x[0];$('#lt').textContent=x[1]||'';$('#lp').hidden=$('#ln').hidden=LB.list.length<2}
+function showLB(){const x=LB.list[LB.i];$('#lbx').classList.add('on');$('#li').src=x[0];$('#lt').textContent=x[1]||'';$('#lp').hidden=$('#ln').hidden=LB.list.length<2;
+ const b=$('#light-talk');
+ b.dataset.talk=x[2]||'park';updateButtons();
+}
 $('#lx').onclick=()=>{$('#lbx').classList.remove('on');LB=null};
 $('#lp').onclick=()=>{LB.i=(LB.i-1+LB.list.length)%LB.list.length;showLB()};$('#ln').onclick=()=>{LB.i=(LB.i+1)%LB.list.length;showLB()};
 $('#lbx').onclick=e=>{if(e.target.id==='lbx')$('#lx').click()};
-document.addEventListener('keydown',e=>{if(!LB)return;if(e.key==='Escape')$('#lx').click();if(e.key==='ArrowLeft')$('#lp').click();if(e.key==='ArrowRight')$('#ln').click()});
+document.addEventListener('keydown',e=>{if(!LB||dialog.open)return;if(e.key==='Escape')$('#lx').click();if(e.key==='ArrowLeft')$('#lp').click();if(e.key==='ArrowRight')$('#ln').click()});
 
 /* posuvník: vizualizace vpravo, originál vlevo */
 function pol(x,l1,l2,list,i){return `<div class="pol${x.siroky?' siroky':''}"><div class="h"><h3>${esc(x.nazev)}</h3><button data-lb="${list}" data-i="${i}">⤢ zvětšit</button></div>
- <div class="cmp"><img src="${x.src}" alt="${esc(x.nazev)}" loading="lazy"><img class="pred" src="${x.pred}" alt="" loading="lazy"><div class="bar"></div><span class="lb l1">${l1}</span><span class="lb l2">${l2}</span><input type="range" min="0" max="100" value="50" aria-label="Porovnat se současným stavem"></div></div>`}
+ <div class="cmp"><img src="${x.src}" alt="${esc(x.nazev)}" loading="lazy"><img class="pred" src="${x.pred}" alt="" loading="lazy"><div class="bar"></div><span class="lb l1">${l1}</span><span class="lb l2">${l2}</span><input type="range" min="0" max="100" value="50" aria-label="Porovnat se současným stavem"></div>${talk(LISTY[list][i][2])}</div>`}
 const LISTY={};
-function sekce(id,arr,l1,l2){LISTY[id]=arr.map(x=>[x.src,x.nazev+' · '+l2]);$('#'+id).innerHTML=arr.map((x,i)=>pol(x,l1,l2,id,i)).join('')}
+function sekce(id,arr,l1,l2){LISTY[id]=arr.map(x=>[x.src,x.nazev+' · '+l2,register('foto-'+x.id,x.src,x.nazev+' · '+l2)]);$('#'+id).innerHTML=arr.map((x,i)=>pol(x,l1,l2,id,i)).join('')}
 function galerie(id,ids,dir,nazev,limit){let vse=false;const kresli=()=>{const L=vse?ids:ids.slice(0,limit);
-  LISTY[id]=ids.map((b,i)=>[`${dir}/v/${b}.jpg`,nazev+' · '+(i+1)+' / '+ids.length]);
-  $('#'+id).innerHTML=L.map((b,i)=>`<figure data-lb="${id}" data-i="${i}"><img src="${dir}/n/${b}.jpg" alt="" loading="lazy"><span class="no">${i+1}</span></figure>`).join('');
-  const v=$('#'+id+'vic');v.hidden=ids.length<=limit;v.textContent=vse?'Zobrazit méně':'Zobrazit všech '+ids.length+' fotek';v.onclick=()=>{vse=!vse;kresli()};wireLB()};kresli()}
+  LISTY[id]=ids.map((b,i)=>[`${dir}/v/${b}.jpg`,nazev+' · '+(i+1)+' / '+ids.length,register(id+'-'+b,`${dir}/v/${b}.jpg`,nazev+' č. '+(i+1))]);
+  $('#'+id).innerHTML=L.map((b,i)=>`<div><figure data-lb="${id}" data-i="${i}"><img src="${dir}/n/${b}.jpg" alt="" loading="lazy"><span class="no">${i+1}</span></figure>${talk(LISTY[id][i][2])}</div>`).join('');
+  const v=$('#'+id+'vic');v.hidden=ids.length<=limit;v.textContent=vse?'Zobrazit méně':'Zobrazit všech '+ids.length+' fotek';v.onclick=()=>{vse=!vse;kresli();updateButtons()};wireLB()};kresli()}
 function wireLB(){$$('[data-lb]').forEach(b=>b.onclick=()=>openLB(LISTY[b.dataset.lb],+b.dataset.i))}
 function stavba(){
  $('#parkimg').src=D.parkovani.src;$('#parkimg').onclick=()=>openLB([[D.parkovani.src,'Návrh parkování shora']],0);$('#parktxt').textContent=D.parkovani.text;
@@ -156,20 +208,171 @@ function stavba(){
  $$('.cmp input').forEach(r=>r.oninput=()=>{const c=r.closest('.cmp');c.querySelector('.pred').style.clipPath=`inset(0 ${100-r.value}% 0 0)`;c.querySelector('.bar').style.left=r.value+'%'});
  wireLB()}
 
-/* komentáře */
-async function send(c){c.n=ME.n;c.d=Date.now();add(c);koms();
- try{await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:T,title:'Klinika Libeř – '+ME.n,message:JSON.stringify(c),click:location.href.split('#')[0]})})}catch(e){alert('Nepodařilo se odeslat, zkuste to prosím znovu.')}}
-function kom(s,title){const list=C.filter(c=>c.s===s).sort((a,b)=>a.d-b.d),top=list.filter(c=>!c.r),reps=list.filter(c=>c.r);
- const one=(c,r)=>`<div class="c${r?' r':''}"><div class="m"><b>${esc(c.n)}</b> · ${new Date(c.d).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}${r?'':`<button class="re" data-re="${c.d}">odpovědět</button>`}</div>${esc(c.t).replace(/\n/g,'<br>')}</div>`;
- let h=list.length?'':`<div class="c m" style="border:0">Zatím bez komentářů.</div>`;
- top.forEach(c=>{h+=one(c);reps.filter(r=>String(r.r)===String(c.d)).forEach(r=>h+=one(r,1))});
- return `<h4>${esc(title)}</h4>${h}<div class="rep" data-rp hidden></div><div class="f"><textarea placeholder="Napište komentář…" data-t></textarea><button data-send="${s}">Odeslat</button></div>`}
-function koms(){$$('[data-kom]').forEach(k=>{const keep=k.querySelector('[data-t]')?.value||'';k.innerHTML=kom(k.dataset.kom,k.dataset.title||'Komentáře');k.querySelector('[data-t]').value=keep;
- k.querySelector('[data-send]').onclick=()=>{const t=k.querySelector('[data-t]').value.trim();if(!t)return;const c={s:k.dataset.kom,t};if(k.dataset.r){c.r=k.dataset.r;delete k.dataset.r}send(c)};
- k.querySelectorAll('[data-re]').forEach(b=>b.onclick=()=>{k.dataset.r=b.dataset.re;const rp=k.querySelector('[data-rp]');rp.hidden=false;rp.textContent='Odpovídáte na komentář · ';const x=document.createElement('a');x.href='#';x.textContent='zrušit';x.onclick=e=>{e.preventDefault();delete k.dataset.r;rp.hidden=true};rp.appendChild(x);k.querySelector('[data-t]').focus()})})}
-async function poll(){let n=false;try{(await (await fetch(`https://ntfy.sh/${T}/json?poll=1&since=all`)).text()).split('\n').forEach(l=>{if(!l.trim())return;try{const m=JSON.parse(l);if(m.event!=='message')return;const c=JSON.parse(m.message);c.d=c.d||m.time*1000;if(add(c))n=true}catch(e){}})}catch(e){}return n}
-async function load(){try{(await (await fetch('comments.json',{cache:'no-store'})).json()).forEach(add)}catch(e){}
- await poll();koms();setInterval(async()=>{if(await poll()&&!(document.activeElement&&document.activeElement.matches('textarea')))koms()},30000)}
+/* Jedno vlákno pro každý snímek, i když se galerie právě zobrazuje jen zčásti. */
+const bubble=$('.cta .bubble').outerHTML, photos=new Map(), editors=new Map();
+const dialog=$('#discussion');
+function register(id,src,title){
+ photos.set(id,{src,title});
+ return id;
+}
+function talk(id){
+ return `<button class="talk" data-talk="${esc(id)}" aria-haspopup="dialog">${bubble} Komentovat</button>`;
+}
+function openDiscussion(id){
+ const p=photos.get(id);
+ if(!p)return;
+ $('#discussion-title').textContent=p.title;
+ $('#discussion-photo').src=p.src;
+ $('#discussion-photo').alt=p.title;
+ let k=editors.get(id);
+ if(!k){
+  k=document.createElement('div');
+  k.className='kom';
+  k.dataset.kom=id;
+  k.dataset.title='Komentáře k fotce';
+  editors.set(id,k);
+  mount(k);
+ }
+ $('#discussion-form').replaceChildren(k);
+ render(k);
+ dialog.showModal();
+ dialog.scrollTop=0;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-talk]');
+ if(!b)return;
+ if(b.dataset.talk==='park'){
+  $('#lx').click();
+  $('#komentare-parkovani textarea').focus();
+ }else openDiscussion(b.dataset.talk);
+});
+$('#discussion-close').onclick=()=>dialog.close();
+dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+function followLink(){
+ if(!ME)return;
+ const hash=location.hash.slice(1);
+ if(hash.startsWith('fotka-'))openDiscussion(hash.slice(6));
+ else if(['komentare-exterier','komentare-parkovani','s7'].includes(hash)){
+  document.getElementById(hash).scrollIntoView({behavior:'instant'});
+ }
+}
+window.addEventListener('hashchange',followLink);
+function destination(s){
+ if(s==='ext')return 'komentare-exterier';
+ if(s==='park')return 'komentare-parkovani';
+ return photos.has(s)?'fotka-'+s:'s7';
+}
+
+/* Zprávy se slučují z archivu a živého kanálu, formulář se při aktualizaci nepřekresluje. */
+const cacheKey='liber-recent-v1';
+function cacheRecent(){
+ try{localStorage.setItem(cacheKey,JSON.stringify(C.filter(c=>c.d>Date.now()-48*3600000&&
+  (photos.has(c.s)||['ext','fin','park'].includes(c.s))).slice(-150)))}catch(e){}
+}
+function mount(k){
+ const {kom:s,title}=k.dataset;
+ k.insertAdjacentHTML('beforeend',`<div class="messages"></div>
+  <div class="rep" hidden><span></span> <button type="button">Zrušit odpověď</button></div>
+  <form class="f"><textarea rows="2" data-t aria-label="${esc(photos.get(s)?.title||title)}" placeholder="${s==='ext'?'Co si přejete upravit na exteriéru?':'Napište komentář…'}" required></textarea><button data-send="${esc(s)}">Odeslat</button></form>
+  <div class="status" role="status" aria-live="polite"></div>`);
+ if(!k.querySelector('h4')){
+  const h=document.createElement('h4');h.textContent=title;k.prepend(h);
+ }
+ const form=k.querySelector('form'),ta=form.querySelector('textarea'),btn=form.querySelector('button');
+ const rep=k.querySelector('.rep'),status=k.querySelector('.status');
+ let pending;
+ function notice(text,error=false){status.classList.toggle('error',error);status.textContent=text}
+ function cancel(){delete k.dataset.r;rep.hidden=true}
+ rep.querySelector('button').onclick=()=>{if(!btn.disabled){cancel();ta.focus()}};
+ k.querySelector('.messages').onclick=e=>{
+  const b=e.target.closest('[data-re]');
+  if(!b||btn.disabled)return;
+  k.dataset.r=b.dataset.re;
+  rep.hidden=false;
+  rep.querySelector('span').textContent='Odpovídáte na komentář od '+b.dataset.name+'.';
+  notice('');ta.focus();
+ };
+ ta.oninput=()=>notice('');
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  if(btn.disabled)return;
+  const t=ta.value.trim();
+  if(!t){notice('Napište prosím komentář.',true);ta.focus();return}
+  const v=photos.get(s)?.title||title;
+  const c={s,n:ME.n,t,d:Date.now(),v};
+  if(k.dataset.r)c.r=k.dataset.r;
+  if(pending&&pending.t===t&&pending.r===c.r)c.d=pending.d;
+  const message=JSON.stringify(c);
+  if(new TextEncoder().encode(message).length>3900){notice('Komentář je příliš dlouhý. Rozdělte ho prosím na dvě zprávy.',true);return}
+  pending=c;btn.disabled=ta.readOnly=true;
+  notice('Odesílám…');
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+  try{
+   const res=await fetch('https://ntfy.sh/',{method:'POST',signal:controller.signal,
+    body:JSON.stringify({topic:T,title:'Klinika Libeř – '+ME.n,message,click:location.href.split('#')[0]+'#'+destination(s)})});
+   if(!res.ok)throw Error();
+   pending=null;add(c);cacheRecent();ta.value='';cancel();notice('Odesláno.');refresh();
+  }catch(e){notice('Odeslání se nepodařilo potvrdit. Text zůstal uložený v poli. Zkuste to prosím znovu.',true)}
+  finally{clearTimeout(timer);btn.disabled=ta.readOnly=false}
+ };
+}
+function render(k){
+ const list=C.filter(c=>c.s===k.dataset.kom).sort((a,b)=>a.d-b.d);
+ const roots=new Set(list.filter(c=>!c.r).map(c=>String(c.d)));
+ const one=(c,reply=false)=>`<div class="c${reply?' r':''}"><div class="m"><b>${esc(c.n)}</b> · ${new Date(c.d).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}${reply?'':`<button class="re" data-name="${esc(c.n)}" data-re="${c.d}">Odpovědět</button>`}</div>${esc(c.t).replace(/\n/g,'<br>')}</div>`;
+ k.querySelector('.messages').innerHTML=list.filter(c=>!roots.has(String(c.r))).map(c=>
+  one(c)+list.filter(a=>String(a.r)===String(c.d)).map(a=>one(a,true)).join('')).join('');
+}
+function updateButtons(){
+ const counts=new Map();
+ for(const c of C)counts.set(c.s,(counts.get(c.s)||0)+1);
+ for(const b of $$('[data-talk].talk')){
+  const id=b.dataset.talk,count=counts.get(id)||0;
+  b.classList.toggle('has',!!count);
+  b.innerHTML=bubble+(count?' Komentáře ('+count+')':' Komentovat');
+  b.setAttribute('aria-label',(count?'Komentáře ('+count+')':'Komentovat')+' – '+(photos.get(id)?.title||'Parkování'));
+ }
+ const links=[];
+ for(const [s,name] of [['ext','Exteriér'],['park','Parkování a chodníky']]){
+  if(counts.has(s))links.push(`<a href="#${destination(s)}">${bubble} ${name} <span>${counts.get(s)}</span></a>`);
+ }
+ for(const [id,p] of photos){
+  if(counts.has(id))links.push(`<button data-talk="${esc(id)}" aria-haspopup="dialog">${bubble} ${esc(p.title)} <span>${counts.get(id)}</span></button>`);
+ }
+ $('#threads').innerHTML=links.join('');
+}
+function refresh(){
+ $$('[data-kom]').forEach(render);
+ updateButtons();
+}
+async function poll(){
+ let changed=false;
+ try{
+  const res=await fetch(`https://ntfy.sh/${T}/json?poll=1&since=all`,{cache:'no-store'});
+  if(!res.ok)return;
+  for(const l of (await res.text()).split('\n')){
+   if(!l.trim())continue;
+   try{
+    const m=JSON.parse(l);if(m.event!=='message')continue;
+    const c=JSON.parse(m.message);c.d=c.d||m.time*1000;
+    if(add(c))changed=true;
+   }catch(e){}
+  }
+ }catch(e){}
+ if(changed){cacheRecent();refresh()}
+}
+function load(){
+ $$('[data-kom]').forEach(mount);
+ try{JSON.parse(localStorage.getItem(cacheKey)||'[]').forEach(add)}catch(e){}
+ refresh();followLink();
+ const archive=fetch('comments.json',{cache:'no-store'}).then(r=>r.json()).then(data=>{data.forEach(add);refresh()}).catch(()=>{});
+ // Po načtení starších zpráv se může změnit výška parkování nad exteriérem.
+ const startY=window.scrollY;
+ Promise.allSettled([archive,poll()]).then(()=>{
+  if(location.hash==='#komentare-exterier'&&Math.abs(window.scrollY-startY)<2&&!document.activeElement.matches('textarea'))followLink();
+ });
+ setInterval(poll,30000);
+}
 if(ME)start();
 })();
 </script></body></html>
