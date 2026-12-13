@@ -116,6 +116,21 @@ body:has(dialog[open]){overflow:hidden}
 .modes button:hover{border-color:var(--g)}
 .zmena{font-size:14px;max-width:84ch;line-height:1.55;margin:10px 0 0}
 @media(max-width:600px){.hero .dlb{padding:10px 15px;font-size:14px}.modes{gap:4px}.modes button{padding:6px 8px;font-size:12px}.cmp .lb{font-size:10px;padding:3px 6px}.cmp .l1{left:5px}.cmp .l2{right:5px}}
+#uvodni-fotka{padding-top:32px}
+#uvodni-fotka .sh{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+#uvodni-fotka h2{line-height:1.15;margin-top:5px}
+#uvodni-fotka .modes{margin:0}
+#uvodni-fotka .modes button{min-height:38px}
+#uvodni-fotka .cmp{aspect-ratio:1248/594}
+#uvodni-fotka .cmp.full{cursor:zoom-in}
+#uvodni-fotka .cmp.full .l2{display:none}
+#uvodni-fotka .tools,#uvodni-fotka .files{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;justify-content:space-between;margin-top:14px}
+#uvodni-fotka .tools button{margin:0}
+#uvodni-fotka .files{justify-content:flex-start;border-top:1px solid var(--ln);padding-top:14px;font-size:14px}
+#uvodni-fotka .dlb{padding:9px 16px;font-size:14px}
+#uvodni-fotka .files span{margin-left:auto;color:var(--tx)}
+#uvodni-fotka p{margin:12px 0 0;font-size:15px}
+@media(max-width:600px){#uvodni-fotka .files{gap:12px}#uvodni-fotka .files span{margin-left:0;width:100%}#uvodni-fotka .tools{gap:10px}#uvodni-fotka .modes button{font-size:13px}#uvodni-fotka .dlb{padding:9px 12px}}
 </style></head><body>
 <div class="login" id="login"><div class="box">
 <img src="magda/fd-logo.png" alt="FrantišekDron"><h2>Terapeutická klinika Libeř</h2>
@@ -128,10 +143,25 @@ body:has(dialog[open]){overflow:hidden}
 <div class="w">
 <div class="top"><img src="magda/fd-logo.png" alt="FrantišekDron"><div class="who" id="who"></div></div>
 <div class="hero"><h1>Terapeutická klinika Libeř</h1>
-<p>Zapracovali jsme vaše připomínky k exteriéru, parkování a místnosti pro skupinovou terapii. U pěti upravených pohledů můžete finální návrh porovnat s předchozí verzí i s původní fotografií.</p>
+<p>Úvodní fotku na web si můžete stáhnout ve dvou výřezech přímo pod snímkem. V původním balíčku najdete devět vizualizací a plánek parkování.</p>
 <div class="dlr"><a class="dlb" href="viz/final1212/Liber-final.zip" download>Stáhnout 9 vizualizací a plánek (ZIP)</a><a class="textlink" href="viz/final1212/pred-a-po.pdf" target="_blank" rel="noopener">Před a po s komentářem (PDF)</a></div>
-<nav class="obsah"><a class="cta" href="#komentare-exterier"><svg class="bubble" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2Z"/><path d="M8 9h8m-8 4h5"/></svg>Komentovat exteriér</a><a href="#s1">1 Parkování</a><a href="#s2">2 Exteriér</a><a href="#s3">3 Interiér</a><a href="#s4">4 Vyčištěné fotky</a><a href="#s5">5 Upravené fotky exteriéru</a><a href="#s6">6 Fotky bez úprav</a><a href="#s7">Přehled komentářů</a></nav></div>
+<nav class="obsah"><a href="#uvodni-fotka">Úvodní fotka na web</a><a class="cta" href="#komentare-exterier"><svg class="bubble" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2Z"/><path d="M8 9h8m-8 4h5"/></svg>Komentovat exteriér</a><a href="#s1">1 Parkování</a><a href="#s2">2 Exteriér</a><a href="#s3">3 Interiér</a><a href="#s4">4 Vyčištěné fotky</a><a href="#s5">5 Upravené fotky exteriéru</a><a href="#s6">6 Fotky bez úprav</a><a href="#s7">Přehled komentářů</a></nav></div>
 
+<section id="uvodni-fotka" aria-labelledby="uvodni-nazev">
+ <div class="sh">
+  <div><div class="n">Vizualizace · 13. 12. 2026</div><h2 id="uvodni-nazev">Úvodní fotka na web</h2></div>
+  <div class="modes" role="group" aria-label="Výřez fotografie">
+   <button data-crop="0" aria-pressed="true">Široký výřez</button>
+   <button data-crop="1" aria-pressed="false">Formát 16∶9</button>
+  </div>
+ </div>
+ <div class="pol">
+  <div class="cmp full"><img id="uvodni-img" alt="Klinika Libeř z dronu s rozsvícenými světly, zahradou a parkovištěm"><img class="pred" alt=""><div class="bar"></div><span class="lb l1">Před úpravou</span><span class="lb l2">Po úpravě</span><input type="range" min="0" max="100" value="50" aria-label="Porovnat světla a barvy před úpravou a po ní"></div>
+  <div class="tools"><div class="modes"><button id="uvodni-porovnat" aria-pressed="false">Porovnat před a po</button><button data-lb="web" data-i="0">⤢ Zvětšit</button></div><div id="uvodni-diskuse"></div></div>
+  <p>Pro záhlaví webu doporučujeme široký výřez. Vedle kliniky je vidět parkoviště i zahrada. Rozsvítili jsme všech šest fasádních světel a barvy sladili s pohledem z terasy.</p>
+  <div class="files"><a class="dlb" data-file="webp" download>Stáhnout WebP</a><a class="textlink" data-file="jpg" download>JPG</a><a class="textlink" data-file="png" download>PNG</a><span id="uvodni-info" aria-live="polite"></span></div>
+ </div>
+</section>
 <section id="s1"><div class="sh"><div class="n">1 · Aktualizovaný návrh</div><h2>Parkování a chodníky</h2></div>
 <div class="card park"><img id="parkimg" width="1500" height="1050" style="height:auto" alt="Návrh parkování shora"><div class="txt" id="parktxt"></div><a class="textlink" href="viz/final1212/parkovani.pdf" target="_blank" rel="noopener">Otevřít plánek v PDF</a>
 <div class="kom" id="komentare-parkovani" data-kom="park" data-title="Komentáře k parkování"></div></div></section>
@@ -219,7 +249,37 @@ function galerie(id,ids,dir,nazev,limit){let vse=false;const kresli=()=>{const L
   $('#'+id).innerHTML=L.map((b,i)=>`<div><figure data-lb="${id}" data-i="${i}"><img src="${dir}/n/${b}.jpg" alt="" loading="lazy"><span class="no">${i+1}</span></figure>${talk(LISTY[id][i][2])}</div>`).join('');
   const v=$('#'+id+'vic');v.hidden=ids.length<=limit;v.textContent=vse?'Zobrazit méně':'Zobrazit všech '+ids.length+' fotek';v.onclick=()=>{vse=!vse;kresli();updateButtons()};wireLB()};kresli()}
 function wireLB(){$$('[data-lb]').forEach(b=>b.onclick=()=>openLB(LISTY[b.dataset.lb],+b.dataset.i))}
+function webFoto(){
+ const root=$('#uvodni-fotka'), box=root.querySelector('.cmp'), slider=box.querySelector('input');
+ const toggle=$('#uvodni-porovnat'),folder='viz/hero1312/',names=['Široký výřez','Formát 16∶9'];
+ const paths=['hero','16x9'].map(key=>folder+'01-Liber-'+key);
+ LISTY.web=paths.map((path,i)=>{
+   const title='Úvodní fotka na web · '+names[i];
+   return [path+'.webp',title,register('foto-web1312-'+i,path+'.webp',title)];
+ });
+ function select(i){
+   const h=i?702:594;
+   $$('[data-crop]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.crop===i)));
+   box.style.aspectRatio='1248 / '+h;
+   $('#uvodni-img').src=LISTY.web[i][0];
+   root.querySelector('[data-lb]').dataset.i=i;
+   $('#uvodni-diskuse').innerHTML=talk(LISTY.web[i][2]);
+   root.querySelectorAll('[data-file]').forEach(a=>a.href=paths[i]+'.'+a.dataset.file);
+   $('#uvodni-info').textContent=names[i]+' · 1248 × '+h+' px';
+   updateButtons();
+ }
+ $$('[data-crop]').forEach(b=>b.onclick=()=>select(+b.dataset.crop));
+ box.onclick=()=>{if(box.classList.contains('full'))openLB(LISTY.web,+root.querySelector('[data-lb]').dataset.i)};
+ toggle.onclick=()=>{
+  const active=!box.classList.toggle('full');
+  toggle.setAttribute('aria-pressed',String(active));
+  toggle.textContent=active?'Zobrazit po úpravě':'Porovnat před a po';
+  if(active){box.querySelector('.pred').src=folder+'pred.png';slider.value=50;slider.dispatchEvent(new Event('input'))}
+ };
+ select(0);
+}
 function stavba(){
+ webFoto();
  $('#parkimg').src=D.parkovani.src;$('#parkimg').onclick=()=>openLB([[D.parkovani.src,'Návrh parkování shora']],0);$('#parktxt').textContent=D.parkovani.text;
  sekce('ext',D.exterier,'Současný stav','Vizualizace – návrh');sekce('int',D.interier,'Současný stav','Vizualizace – návrh');sekce('cist',D.vycistene,'Původní fotka','Vyčištěno');
  galerie('gpt',D.gpt,'foto/u','Upravená fotka',12);galerie('real',D.fotky.map(f=>f.id),'foto','Fotka bez úprav',16);
@@ -281,7 +341,7 @@ function followLink(){
  if(!ME)return;
  const hash=location.hash.slice(1);
  if(hash.startsWith('fotka-'))openDiscussion(hash.slice(6));
- else if(['komentare-exterier','komentare-parkovani','s7'].includes(hash)){
+ else if(['uvodni-fotka','komentare-exterier','komentare-parkovani','s7'].includes(hash)){
   document.getElementById(hash).scrollIntoView({behavior:'instant'});
  }
 }
